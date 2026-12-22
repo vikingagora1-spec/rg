@@ -146,6 +146,11 @@ def check_epf_form():
     if '"ПриСозданииНаСервере"' not in events:
         fail("epf: обработчик ПриСозданииНаСервере не привязан к форме")
     print("OK  обработчик формы .epf привязан")
+    meta = json.loads((EPF_SOURCE / "ExternalDataProcessor.json").read_text(encoding="utf-8"))
+    type_id = meta["header"][0][3][1][1][1]
+    if [type_id, meta["uuid"], "0"] not in meta["copyinfo"][0][2][1:]:
+        fail("epf: тип объекта не зарегистрирован в copyinfo, РеквизитФормыВЗначение не сработает")
+    print("OK  тип объекта .epf зарегистрирован")
 
 
 def build_epf():
