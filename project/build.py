@@ -21,9 +21,19 @@ ROOT = Path(__file__).resolve().parent
 CONFIG = json.loads((ROOT / "product.json").read_text(encoding="utf-8"))
 SOURCE = ROOT / CONFIG["source"]
 ORIGINAL = ROOT / CONFIG["original"]
-OUTPUT = ROOT / CONFIG["output"]
 EPF_SOURCE = ROOT / "epf" / "src"
-EPF_OUTPUT = OUTPUT.with_suffix(".epf")
+
+
+def output_path(source, suffix):
+    """Имя файла: <имя из product.json>_v<версия из СведенияОВнешнейОбработке>."""
+    code = (source / "ExternalDataProcessor.obj.bsl").read_text(encoding="utf-8")
+    version = re.search(r'\.Версия\s*=\s*"([\d.]+)"', code).group(1)
+    base = ROOT / CONFIG["output"]
+    return base.with_name(f"{base.stem}_v{version}{suffix}")
+
+
+OUTPUT = output_path(SOURCE, ".erf")
+EPF_OUTPUT = output_path(EPF_SOURCE, ".epf")
 READ_ONLY = ["ЭтотОбъект", "КомпоновщикНастроек", "СхемаКомпоновкиДанных", "ДополнительныеСвойства"]
 
 
