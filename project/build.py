@@ -22,6 +22,8 @@ CONFIG = json.loads((ROOT / "product.json").read_text(encoding="utf-8"))
 SOURCE = ROOT / CONFIG["source"]
 ORIGINAL = ROOT / CONFIG["original"]
 OUTPUT = ROOT / CONFIG["output"]
+EPF_SOURCE = ROOT / "epf" / "src"
+EPF_OUTPUT = OUTPUT.with_suffix(".epf")
 READ_ONLY = ["ЭтотОбъект", "КомпоновщикНастроек", "СхемаКомпоновкиДанных", "ДополнительныеСвойства"]
 
 
@@ -41,7 +43,7 @@ def fail(message):
 
 def check_syntax():
     parser = Parser(Language(tree_sitter_bsl.language()))
-    for path in SOURCE.rglob("*.bsl"):
+    for path in [*SOURCE.rglob("*.bsl"), *EPF_SOURCE.rglob("*.bsl")]:
         data = path.read_bytes()
         if data.startswith(b"\xef\xbb\xbf"):
             fail(f"{path.name}: BOM в исходнике")
@@ -65,13 +67,18 @@ def check_bsl_ls(required):
             fail("не задана переменная BSL_LS_JAR")
         print("--  BSL Language Server НЕ ЗАПУСКАЛСЯ (не задана BSL_LS_JAR)")
         return
+    for source in (SOURCE, EPF_SOURCE):
+        run_bsl_ls(jar, source)
+
+
+def run_bsl_ls(jar, source):
     with tempfile.TemporaryDirectory() as out:
         subprocess.run(["java", "-Dfile.encoding=UTF-8", "-Dsun.jnu.encoding=UTF-8", "-jar", jar,
-                        "--analyze", "--srcDir", str(SOURCE), "--reporter", "json", "--outputDir", out],
+                        "--analyze", "--srcDir", str(source), "--reporter", "json", "--outputDir", out],
                        check=True, env={**os.environ, "LC_ALL": "C.UTF-8", "LANG": "C.UTF-8"})
         report = json.loads(next(Path(out).glob("*.json")).read_text(encoding="utf-8"))
     analyzed = report["fileinfos"]
-    if len(analyzed) != len(list(SOURCE.rglob("*.bsl"))):
+    if len(analyzed) != len(list(source.rglob("*.bsl"))):
         fail("BSL Language Server проанализировал не все модули")
     errors = [(f["path"], d) for f in analyzed for d in f["diagnostics"] if d["severity"] == "Error"]
     for path, diagnostic in errors:
@@ -79,7 +86,7 @@ def check_bsl_ls(required):
     if errors:
         fail(f"BSL Language Server: ошибок {len(errors)}")
     total = sum(len(f["diagnostics"]) for f in analyzed)
-    summary = f"BSL Language Server: ошибок 0, прочих замечаний {total}"
+    summary = f"BSL Language Server ({source.parent.name}): ошибок 0, прочих замечаний {total}"
     print(f"OK  {summary}")
     if os.environ.get("GITHUB_ACTIONS"):
         print(f"::notice::{summary}")
@@ -122,8 +129,20 @@ def build_and_compare():
     print(f"Собран {OUTPUT.relative_to(ROOT)} ({OUTPUT.stat().st_size} байт)")
 
 
+def build_epf():
+    with tempfile.TemporaryDirectory() as tmp:
+        v8unpack("-B", EPF_SOURCE, EPF_OUTPUT)
+        v8unpack("-E", EPF_OUTPUT, tmp)
+        source, built = files(EPF_SOURCE), files(Path(tmp))
+        differs = sorted(k for k in source.keys() | built.keys() if source.get(k) != built.get(k))
+        if differs:
+            fail(f"epf: распаковка не совпадает с исходниками: {differs}")
+    print(f"Собран {EPF_OUTPUT.relative_to(ROOT)} ({EPF_OUTPUT.stat().st_size} байт)")
+
+
 if __name__ == "__main__":
     check_syntax()
     check_bsl_ls("--require-bsl-ls" in sys.argv)
     check_read_only_properties()
     build_and_compare()
+    build_epf()
