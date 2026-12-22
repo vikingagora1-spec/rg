@@ -1,0 +1,173 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Широта</dataPath>
+			<field>Широта</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПунктНазначения</dataPath>
+			<field>ПунктНазначения</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Долгота</dataPath>
+			<field>Долгота</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Надпись</dataPath>
+			<field>Надпись</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Надпись</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДнейС_ПоследнегоПосещения</dataPath>
+			<field>ДнейС_ПоследнегоПосещения</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дней с последнего посещения</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ИмяКартинки</dataPath>
+			<field>ИмяКартинки</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Имя картинки</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	ItobПосещенияПунктов.Пункт,
+	МАКСИМУМ(ItobПосещенияПунктов.ДатаПосещения) КАК ДатаПосещения
+ПОМЕСТИТЬ Вт
+ИЗ
+	РегистрСведений.ItobПосещенияПунктов КАК ItobПосещенияПунктов
+
+СГРУППИРОВАТЬ ПО
+	ItobПосещенияПунктов.Пункт
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	РАЗНОСТЬДАТ(Вт.ДатаПосещения, &amp;ТекущаяДата, ДЕНЬ) КАК ДнейС_ПоследнегоПосещения,
+	Вт.Пункт
+ПОМЕСТИТЬ ТабПоследниеПосещения
+ИЗ
+	Вт КАК Вт
+;
+
+////////////////////////////////////////////////////////////////////////////////
+УНИЧТОЖИТЬ Вт
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ItobСвойстваПунктовНазначения.Широта КАК Широта,
+	ItobСвойстваПунктовНазначения.Долгота КАК Долгота,
+	ВЫБОР
+		КОГДА ItobСвойстваПунктовНазначения.НеПоказыватьНадпись
+			ТОГДА ""
+		ИНАЧЕ ItobСвойстваПунктовНазначения.ПунктНазначения.Наименование
+	КОНЕЦ КАК Надпись,
+	ItobСвойстваПунктовНазначения.ПунктНазначения,
+	ТабПоследниеПосещения.ДнейС_ПоследнегоПосещения,
+	ItobСвойстваПунктовНазначения.ИконкаНаКарте КАК ИмяКартинки
+ИЗ
+	РегистрСведений.ItobСвойстваПунктовНазначения КАК ItobСвойстваПунктовНазначения
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.ItobПунктыНазначения.ДополнительныеРеквизиты КАК ДопРеквизиты
+		ПО ItobСвойстваПунктовНазначения.ПунктНазначения = ДопРеквизиты.Ссылка
+		ЛЕВОЕ СОЕДИНЕНИЕ ТабПоследниеПосещения КАК ТабПоследниеПосещения
+		ПО ItobСвойстваПунктовНазначения.ПунктНазначения = ТабПоследниеПосещения.Пункт
+ГДЕ
+	ItobСвойстваПунктовНазначения.ПоказыватьНаКарте = ИСТИНА</query>
+	</dataSet>
+	<totalField>
+		<dataPath>Долгота</dataPath>
+		<expression>Сумма(Долгота)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>Широта</dataPath>
+		<expression>Сумма(Широта)</expression>
+	</totalField>
+	<parameter>
+		<name>ТекущаяДата</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Текущая дата</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Долгота</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ПунктНазначения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Широта</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДнейС_ПоследнегоПосещения</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:filter>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:left xsi:type="dcscor:Field">ПунктНазначения</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+				</dcsset:item>
+			</dcsset:filter>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ТекущаяДата</dcscor:parameter>
+					<dcscor:value xsi:type="v8:StandardBeginningDate">
+						<v8:variant xsi:type="v8:StandardBeginningDateVariant">BeginningOfNextDay</v8:variant>
+					</dcscor:value>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:filter>
+					<dcsset:userSettingID>e30eeecc-3d97-436d-b6db-5a66f48b3c31</dcsset:userSettingID>
+				</dcsset:filter>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

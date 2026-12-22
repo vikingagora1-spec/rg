@@ -1,0 +1,540 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>DontBlock</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаКомандаВыполнить" id="10">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.КомандаВыполнить</CommandName>
+				<ButtonImportance>Main</ButtonImportance>
+				<ExtendedTooltip name="ФормаКомандаВыполнитьРасширеннаяПодсказка" id="11"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаПериод" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа период</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа период</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаПериодРасширеннаяПодсказка" id="12"/>
+			<ChildItems>
+				<InputField name="ДатаНач" id="2">
+					<DataPath>Объект.ДатаНач</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Период с</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДатаНачКонтекстноеМеню" id="3"/>
+					<ExtendedTooltip name="ДатаНачРасширеннаяПодсказка" id="13"/>
+				</InputField>
+				<InputField name="ДатаКон" id="4">
+					<DataPath>Объект.ДатаКон</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>по</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДатаКонКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="ДатаКонРасширеннаяПодсказка" id="14"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="ТипДоговора" id="6">
+			<DataPath>Объект.ТипДоговора</DataPath>
+			<Width>38</Width>
+			<ClearButton>true</ClearButton>
+			<ContextMenu name="ТипДоговораКонтекстноеМеню" id="7"/>
+			<ExtendedTooltip name="ТипДоговораРасширеннаяПодсказка" id="15"/>
+		</InputField>
+		<InputField name="ВидЦен" id="8">
+			<DataPath>Объект.ВидЦен</DataPath>
+			<Width>38</Width>
+			<ClearButton>true</ClearButton>
+			<ContextMenu name="ВидЦенКонтекстноеМеню" id="9"/>
+			<ExtendedTooltip name="ВидЦенРасширеннаяПодсказка" id="16"/>
+		</InputField>
+		<InputField name="Договор" id="25">
+			<DataPath>Объект.Договор</DataPath>
+			<Width>38</Width>
+			<ClearButton>true</ClearButton>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="ДоговорКонтекстноеМеню" id="26"/>
+			<ExtendedTooltip name="ДоговорРасширеннаяПодсказка" id="27"/>
+			<Events>
+				<Event name="OnChange">ДоговорПриИзменении</Event>
+			</Events>
+		</InputField>
+		<UsualGroup name="ГруппаНДС" id="20">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа НДС</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа НДС</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаНДСРасширеннаяПодсказка" id="21"/>
+			<ChildItems>
+				<CheckBoxField name="ОбновитьСтавкуНДС" id="17">
+					<DataPath>Объект.ОбновитьСтавкуНДС</DataPath>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Можно использовать, когда требуется обновить Ставку НДС по УСН с 01.01.2025 и переход на 22% с 2026г.</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<ContextMenu name="ОбновитьСтавкуНДСКонтекстноеМеню" id="18"/>
+					<ExtendedTooltip name="ОбновитьСтавкуНДСРасширеннаяПодсказка" id="19"/>
+				</CheckBoxField>
+				<LabelDecoration name="ДекорацияСтавка" id="22">
+					<TextColor>#808080</TextColor>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(Ставка НДС по данным организации и номенклатуры)</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДекорацияСтавкаКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="ДекорацияСтавкаРасширеннаяПодсказка" id="24"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаСтатистика" id="95">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа статистика</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа статистика</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаСтатистикаРасширеннаяПодсказка" id="96"/>
+			<ChildItems>
+				<LabelDecoration name="ДекорацияОписаниеРезультата" id="92">
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статистика:</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДекорацияОписаниеРезультатаКонтекстноеМеню" id="93"/>
+					<ExtendedTooltip name="ДекорацияОписаниеРезультатаРасширеннаяПодсказка" id="94"/>
+				</LabelDecoration>
+				<InputField name="КолДоговоров" id="97">
+					<DataPath>КолДоговоров</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="КолДоговоровКонтекстноеМеню" id="98"/>
+					<ExtendedTooltip name="КолДоговоровРасширеннаяПодсказка" id="99"/>
+				</InputField>
+				<InputField name="КолЗаписей" id="100">
+					<DataPath>КолЗаписей</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="КолЗаписейКонтекстноеМеню" id="101"/>
+					<ExtendedTooltip name="КолЗаписейРасширеннаяПодсказка" id="102"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаЛимиты" id="28">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вспомогательный предпросмотр данных (только при отборе по договору)</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа лимиты</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Representation>None</Representation>
+			<ExtendedTooltip name="ГруппаЛимитыРасширеннаяПодсказка" id="29"/>
+			<ChildItems>
+				<Table name="СписокРаспределения" id="30">
+					<CommandBarLocation>None</CommandBarLocation>
+					<ReadOnly>true</ReadOnly>
+					<ChangeRowSet>false</ChangeRowSet>
+					<ChangeRowOrder>false</ChangeRowOrder>
+					<RowSelectionMode>Cell</RowSelectionMode>
+					<EnableStartDrag>true</EnableStartDrag>
+					<DataPath>СписокРаспределения</DataPath>
+					<RowPictureDataPath>СписокРаспределения.DefaultPicture</RowPictureDataPath>
+					<AutoRefresh>false</AutoRefresh>
+					<AutoRefreshPeriod>60</AutoRefreshPeriod>
+					<Period>
+						<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+						<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+						<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+					</Period>
+					<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+					<RestoreCurrentRow>false</RestoreCurrentRow>
+					<TopLevelParent xsi:nil="true"/>
+					<ShowRoot>true</ShowRoot>
+					<AllowRootChoice>false</AllowRootChoice>
+					<UpdateOnDataChange>Auto</UpdateOnDataChange>
+					<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+					<ContextMenu name="СписокРаспределенияКонтекстноеМеню" id="31">
+						<ChildItems>
+							<Button name="СписокРаспределенияКонтекстноеМенюОбновить" id="88">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Item.СписокРаспределения.StandardCommand.Refresh</CommandName>
+								<ExtendedTooltip name="СписокРаспределенияКонтекстноеМенюОбновитьРасширеннаяПодсказка" id="89"/>
+							</Button>
+							<Button name="СписокРаспределенияКонтекстноеМенюВывестиСписок" id="90">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Item.СписокРаспределения.StandardCommand.OutputList</CommandName>
+								<ExtendedTooltip name="СписокРаспределенияКонтекстноеМенюВывестиСписокРасширеннаяПодсказка" id="91"/>
+							</Button>
+						</ChildItems>
+					</ContextMenu>
+					<AutoCommandBar name="СписокРаспределенияКоманднаяПанель" id="32"/>
+					<ExtendedTooltip name="СписокРаспределенияРасширеннаяПодсказка" id="33"/>
+					<SearchStringAddition name="СписокРаспределенияСтрокаПоиска" id="34">
+						<AdditionSource>
+							<Item>СписокРаспределения</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="СписокРаспределенияСтрокаПоискаКонтекстноеМеню" id="35"/>
+						<ExtendedTooltip name="СписокРаспределенияСтрокаПоискаРасширеннаяПодсказка" id="36"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="СписокРаспределенияСостояниеПросмотра" id="37">
+						<AdditionSource>
+							<Item>СписокРаспределения</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="СписокРаспределенияСостояниеПросмотраКонтекстноеМеню" id="38"/>
+						<ExtendedTooltip name="СписокРаспределенияСостояниеПросмотраРасширеннаяПодсказка" id="39"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="СписокРаспределенияУправлениеПоиском" id="40">
+						<AdditionSource>
+							<Item>СписокРаспределения</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="СписокРаспределенияУправлениеПоискомКонтекстноеМеню" id="41"/>
+						<ExtendedTooltip name="СписокРаспределенияУправлениеПоискомРасширеннаяПодсказка" id="42"/>
+					</SearchControlAddition>
+					<ChildItems>
+						<LabelField name="СписокРаспределенияДата" id="43">
+							<DataPath>СписокРаспределения.Дата</DataPath>
+							<Width>2</Width>
+							<ContextMenu name="СписокРаспределенияДатаКонтекстноеМеню" id="44"/>
+							<ExtendedTooltip name="СписокРаспределенияДатаРасширеннаяПодсказка" id="45"/>
+						</LabelField>
+						<LabelField name="СписокРаспределенияКонтрагент" id="46">
+							<DataPath>СписокРаспределения.Контрагент</DataPath>
+							<ContextMenu name="СписокРаспределенияКонтрагентКонтекстноеМеню" id="47"/>
+							<ExtendedTooltip name="СписокРаспределенияКонтрагентРасширеннаяПодсказка" id="48"/>
+						</LabelField>
+						<LabelField name="СписокРаспределенияДоговорКонтрагента" id="49">
+							<DataPath>СписокРаспределения.ДоговорКонтрагента</DataPath>
+							<ContextMenu name="СписокРаспределенияДоговорКонтрагентаКонтекстноеМеню" id="50"/>
+							<ExtendedTooltip name="СписокРаспределенияДоговорКонтрагентаРасширеннаяПодсказка" id="51"/>
+						</LabelField>
+						<LabelField name="СписокРаспределенияВидРабот" id="52">
+							<DataPath>СписокРаспределения.ВидРабот</DataPath>
+							<ContextMenu name="СписокРаспределенияВидРаботКонтекстноеМеню" id="53"/>
+							<ExtendedTooltip name="СписокРаспределенияВидРаботРасширеннаяПодсказка" id="54"/>
+						</LabelField>
+						<LabelField name="СписокРаспределенияЕдиницаИзмерения" id="73">
+							<DataPath>СписокРаспределения.ЕдиницаИзмерения</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Ед</v8:content>
+								</v8:item>
+							</Title>
+							<Width>6</Width>
+							<ContextMenu name="СписокРаспределенияЕдиницаИзмеренияКонтекстноеМеню" id="74"/>
+							<ExtendedTooltip name="СписокРаспределенияЕдиницаИзмеренияРасширеннаяПодсказка" id="75"/>
+						</LabelField>
+						<LabelField name="СписокРаспределенияПлощадка" id="55">
+							<DataPath>СписокРаспределения.Площадка</DataPath>
+							<ContextMenu name="СписокРаспределенияПлощадкаКонтекстноеМеню" id="56"/>
+							<ExtendedTooltip name="СписокРаспределенияПлощадкаРасширеннаяПодсказка" id="57"/>
+						</LabelField>
+						<LabelField name="СписокРаспределенияУчреждение" id="58">
+							<DataPath>СписокРаспределения.Учреждение</DataPath>
+							<ContextMenu name="СписокРаспределенияУчреждениеКонтекстноеМеню" id="59"/>
+							<ExtendedTooltip name="СписокРаспределенияУчреждениеРасширеннаяПодсказка" id="60"/>
+						</LabelField>
+						<LabelField name="СписокРаспределенияЛимит" id="61">
+							<DataPath>СписокРаспределения.Лимит</DataPath>
+							<Width>8</Width>
+							<ContextMenu name="СписокРаспределенияЛимитКонтекстноеМеню" id="62"/>
+							<ExtendedTooltip name="СписокРаспределенияЛимитРасширеннаяПодсказка" id="63"/>
+						</LabelField>
+						<LabelField name="СписокРаспределенияЦена" id="76">
+							<DataPath>СписокРаспределения.Цена</DataPath>
+							<Width>8</Width>
+							<ContextMenu name="СписокРаспределенияЦенаКонтекстноеМеню" id="77"/>
+							<ExtendedTooltip name="СписокРаспределенияЦенаРасширеннаяПодсказка" id="78"/>
+						</LabelField>
+						<LabelField name="СписокРаспределенияСтавкаНДС" id="79">
+							<DataPath>СписокРаспределения.СтавкаНДС</DataPath>
+							<ContextMenu name="СписокРаспределенияСтавкаНДСКонтекстноеМеню" id="80"/>
+							<ExtendedTooltip name="СписокРаспределенияСтавкаНДСРасширеннаяПодсказка" id="81"/>
+						</LabelField>
+						<LabelField name="СписокРаспределенияСумма" id="64">
+							<DataPath>СписокРаспределения.Сумма</DataPath>
+							<Width>8</Width>
+							<ContextMenu name="СписокРаспределенияСуммаКонтекстноеМеню" id="65"/>
+							<ExtendedTooltip name="СписокРаспределенияСуммаРасширеннаяПодсказка" id="66"/>
+						</LabelField>
+						<LabelField name="СписокРаспределенияСуммаНДС" id="67">
+							<DataPath>СписокРаспределения.СуммаНДС</DataPath>
+							<Width>8</Width>
+							<ContextMenu name="СписокРаспределенияСуммаНДСКонтекстноеМеню" id="68"/>
+							<ExtendedTooltip name="СписокРаспределенияСуммаНДСРасширеннаяПодсказка" id="69"/>
+						</LabelField>
+						<LabelField name="СписокРаспределенияВсего" id="70">
+							<DataPath>СписокРаспределения.Всего</DataPath>
+							<Width>8</Width>
+							<ContextMenu name="СписокРаспределенияВсегоКонтекстноеМеню" id="71"/>
+							<ExtendedTooltip name="СписокРаспределенияВсегоРасширеннаяПодсказка" id="72"/>
+						</LabelField>
+						<CheckBoxField name="СписокРаспределенияСуммаВключаетНДС" id="82">
+							<DataPath>СписокРаспределения.СуммаВключаетНДС</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>вкл. НДС</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="СписокРаспределенияСуммаВключаетНДСКонтекстноеМеню" id="83"/>
+							<ExtendedTooltip name="СписокРаспределенияСуммаВключаетНДСРасширеннаяПодсказка" id="84"/>
+						</CheckBoxField>
+						<LabelField name="СписокРаспределенияСпособНакопления" id="85">
+							<DataPath>СписокРаспределения.СпособНакопления</DataPath>
+							<ContextMenu name="СписокРаспределенияСпособНакопленияКонтекстноеМеню" id="86"/>
+							<ExtendedTooltip name="СписокРаспределенияСпособНакопленияРасширеннаяПодсказка" id="87"/>
+						</LabelField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ргПересчитатьРаспределениеЛимита</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="СписокРаспределения" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список распределения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	РегистрСведенийргРаспределениеСреднегодовогоЛимитаНаВывозМусора.Дата КАК Дата,
+	РегистрСведенийргРаспределениеСреднегодовогоЛимитаНаВывозМусора.Контрагент КАК Контрагент,
+	РегистрСведенийргРаспределениеСреднегодовогоЛимитаНаВывозМусора.ДоговорКонтрагента КАК ДоговорКонтрагента,
+	РегистрСведенийргРаспределениеСреднегодовогоЛимитаНаВывозМусора.ВидРабот КАК ВидРабот,
+	РегистрСведенийргРаспределениеСреднегодовогоЛимитаНаВывозМусора.Площадка КАК Площадка,
+	РегистрСведенийргРаспределениеСреднегодовогоЛимитаНаВывозМусора.Учреждение КАК Учреждение,
+	РегистрСведенийргРаспределениеСреднегодовогоЛимитаНаВывозМусора.Лимит КАК Лимит,
+	РегистрСведенийргРаспределениеСреднегодовогоЛимитаНаВывозМусора.Сумма КАК Сумма,
+	РегистрСведенийргРаспределениеСреднегодовогоЛимитаНаВывозМусора.СуммаНДС КАК СуммаНДС,
+	РегистрСведенийргРаспределениеСреднегодовогоЛимитаНаВывозМусора.Всего КАК Всего,
+	РегистрСведенийргРаспределениеСреднегодовогоЛимитаНаВывозМусора.ЕдиницаИзмерения КАК ЕдиницаИзмерения,
+	РегистрСведенийргРаспределениеСреднегодовогоЛимитаНаВывозМусора.Цена КАК Цена,
+	РегистрСведенийргРаспределениеСреднегодовогоЛимитаНаВывозМусора.СтавкаНДС КАК СтавкаНДС,
+	РегистрСведенийргРаспределениеСреднегодовогоЛимитаНаВывозМусора.СуммаВключаетНДС КАК СуммаВключаетНДС,
+	РегистрСведенийргРаспределениеСреднегодовогоЛимитаНаВывозМусора.СпособНакопления КАК СпособНакопления
+ИЗ
+	РегистрСведений.ргРаспределениеСреднегодовогоЛимитаНаВывозМусора КАК РегистрСведенийргРаспределениеСреднегодовогоЛимитаНаВывозМусора
+ГДЕ
+	РегистрСведенийргРаспределениеСреднегодовогоЛимитаНаВывозМусора.ДоговорКонтрагента = &amp;ДоговорКонтрагента</QueryText>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Дата</dcssch:dataPath>
+					<dcssch:field>Дата</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СуммаНДС</dcssch:dataPath>
+					<dcssch:field>СуммаНДС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Контрагент</dcssch:dataPath>
+					<dcssch:field>Контрагент</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДоговорКонтрагента</dcssch:dataPath>
+					<dcssch:field>ДоговорКонтрагента</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Лимит</dcssch:dataPath>
+					<dcssch:field>Лимит</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВидРабот</dcssch:dataPath>
+					<dcssch:field>ВидРабот</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Площадка</dcssch:dataPath>
+					<dcssch:field>Площадка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Сумма</dcssch:dataPath>
+					<dcssch:field>Сумма</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Учреждение</dcssch:dataPath>
+					<dcssch:field>Учреждение</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Всего</dcssch:dataPath>
+					<dcssch:field>Всего</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЕдиницаИзмерения</dcssch:dataPath>
+					<dcssch:field>ЕдиницаИзмерения</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Цена</dcssch:dataPath>
+					<dcssch:field>Цена</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СтавкаНДС</dcssch:dataPath>
+					<dcssch:field>СтавкаНДС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СуммаВключаетНДС</dcssch:dataPath>
+					<dcssch:field>СуммаВключаетНДС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СпособНакопления</dcssch:dataPath>
+					<dcssch:field>СпособНакопления</dcssch:field>
+				</Field>
+				<Parameter>
+					<dcssch:name>ДоговорКонтрагента</dcssch:name>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Договор контрагента</v8:content>
+						</v8:item>
+					</dcssch:title>
+					<dcssch:valueType>
+						<v8:Type>cfg:CatalogRef.ДоговорыКонтрагентов</v8:Type>
+					</dcssch:valueType>
+					<dcssch:value xsi:nil="true"/>
+					<dcssch:useRestriction>true</dcssch:useRestriction>
+				</Parameter>
+				<MainTable>InformationRegister.ргРаспределениеСреднегодовогоЛимитаНаВывозМусора</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="КолДоговоров" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кол-во договоров</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="КолЗаписей" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кол-во записей</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="КомандаВыполнить" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выполнить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Команда выполнить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КомандаВыполнитьНажатие</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

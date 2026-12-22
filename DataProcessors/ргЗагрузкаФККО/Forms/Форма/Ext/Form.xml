@@ -1,0 +1,587 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>DontBlock</WindowOpeningMode>
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<Group>Vertical</Group>
+	<CommandSet>
+		<ExcludedCommand>Help</ExcludedCommand>
+	</CommandSet>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаЗагрузить" id="4">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.Загрузить</CommandName>
+				<ButtonImportance>Main</ButtonImportance>
+				<ExtendedTooltip name="ФормаЗагрузитьРасширеннаяПодсказка" id="5"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<RadioButtonField name="РежимЗагрузки" id="8">
+			<DataPath>РежимЗагрузки</DataPath>
+			<RadioButtonType>Tumbler</RadioButtonType>
+			<ChoiceList>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Из базы (рекомендуется)</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xs:decimal">2</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Из таблицы</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xs:decimal">0</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Из файла</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xs:decimal">1</Value>
+					</xr:Value>
+				</xr:Item>
+			</ChoiceList>
+			<ContextMenu name="РежимЗагрузкиКонтекстноеМеню" id="9"/>
+			<ExtendedTooltip name="РежимЗагрузкиРасширеннаяПодсказка" id="10"/>
+			<Events>
+				<Event name="OnChange">РежимЗагрузкиПриИзменении</Event>
+			</Events>
+		</RadioButtonField>
+		<LabelDecoration name="ДекорацияОповещение" id="27">
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<Title formatted="true">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>&lt;u&gt;Важно! Настоятельно рекомендуем&lt;/&gt; загружать в базу только &lt;b&gt;используемые ФККО.
+&lt;/&gt;Это упростит вам выбор и поиск элементов.</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="ДекорацияОповещениеКонтекстноеМеню" id="28"/>
+			<ExtendedTooltip name="ДекорацияОповещениеРасширеннаяПодсказка" id="29"/>
+		</LabelDecoration>
+		<Pages name="ГруппаСтраницы" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страницы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страницы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<PagesRepresentation>None</PagesRepresentation>
+			<ExtendedTooltip name="ГруппаСтраницыРасширеннаяПодсказка" id="12"/>
+			<ChildItems>
+				<Page name="ГруппаМакетБазы" id="25">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа макет базы</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа макет базы</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="ГруппаМакетБазыРасширеннаяПодсказка" id="26"/>
+					<ChildItems>
+						<Pages name="Группа1" id="72">
+							<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="73"/>
+							<ChildItems>
+								<Page name="Группа2" id="74">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Данные для загрузки</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<TitleDataPath>Объект.СписокФККО.RowsCount</TitleDataPath>
+									<ScrollOnCompress>false</ScrollOnCompress>
+									<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="75"/>
+									<ChildItems>
+										<Table name="СписокФККО" id="30">
+											<ChangeRowSet>false</ChangeRowSet>
+											<ChangeRowOrder>false</ChangeRowOrder>
+											<RowSelectionMode>Cell</RowSelectionMode>
+											<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+											<AutoInsertNewRow>true</AutoInsertNewRow>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<DataPath>Объект.СписокФККО</DataPath>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="СписокФККОКонтекстноеМеню" id="31">
+												<ChildItems>
+													<Button name="СписокФККОКонтекстноеМенюВыбратьВсе" id="91">
+														<Type>CommandBarButton</Type>
+														<CommandName>Form.Command.ВыбратьВсе</CommandName>
+														<ExtendedTooltip name="СписокФККОКонтекстноеМенюВыбратьВсеРасширеннаяПодсказка" id="92"/>
+													</Button>
+												</ChildItems>
+											</ContextMenu>
+											<AutoCommandBar name="СписокФККОКоманднаяПанель" id="32">
+												<ChildItems>
+													<Button name="СписокФККОЗаполнить" id="89">
+														<Type>CommandBarButton</Type>
+														<CommandName>Form.Command.Заполнить</CommandName>
+														<ExtendedTooltip name="СписокФККОЗаполнитьРасширеннаяПодсказка" id="90"/>
+													</Button>
+												</ChildItems>
+											</AutoCommandBar>
+											<ExtendedTooltip name="СписокФККОРасширеннаяПодсказка" id="33"/>
+											<SearchStringAddition name="СписокФККОСтрокаПоиска" id="34">
+												<AdditionSource>
+													<Item>СписокФККО</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="СписокФККОСтрокаПоискаКонтекстноеМеню" id="35"/>
+												<ExtendedTooltip name="СписокФККОСтрокаПоискаРасширеннаяПодсказка" id="36"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="СписокФККОСостояниеПросмотра" id="37">
+												<AdditionSource>
+													<Item>СписокФККО</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="СписокФККОСостояниеПросмотраКонтекстноеМеню" id="38"/>
+												<ExtendedTooltip name="СписокФККОСостояниеПросмотраРасширеннаяПодсказка" id="39"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="СписокФККОУправлениеПоиском" id="40">
+												<AdditionSource>
+													<Item>СписокФККО</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="СписокФККОУправлениеПоискомКонтекстноеМеню" id="41"/>
+												<ExtendedTooltip name="СписокФККОУправлениеПоискомРасширеннаяПодсказка" id="42"/>
+											</SearchControlAddition>
+											<ChildItems>
+												<LabelField name="СписокФККОНомерСтроки" id="43">
+													<DataPath>Объект.СписокФККО.LineNumber</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ContextMenu name="СписокФККОНомерСтрокиКонтекстноеМеню" id="44"/>
+													<ExtendedTooltip name="СписокФККОНомерСтрокиРасширеннаяПодсказка" id="45"/>
+												</LabelField>
+												<ColumnGroup name="СписокФККОГруппа1" id="70">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Выбор</v8:content>
+														</v8:item>
+													</Title>
+													<Group>Horizontal</Group>
+													<ShowInHeader>true</ShowInHeader>
+													<ExtendedTooltip name="СписокФККОГруппа1РасширеннаяПодсказка" id="71"/>
+													<ChildItems>
+														<CheckBoxField name="СписокФККОВыбор" id="46">
+															<DataPath>Объект.СписокФККО.Выбор</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<ShowInHeader>false</ShowInHeader>
+															<AutoEditMode>true</AutoEditMode>
+															<ContextMenu name="СписокФККОВыборКонтекстноеМеню" id="47"/>
+															<ExtendedTooltip name="СписокФККОВыборРасширеннаяПодсказка" id="48"/>
+															<Events>
+																<Event name="OnChange">СписокФККОВыборПриИзменении</Event>
+															</Events>
+														</CheckBoxField>
+														<PictureField name="СписокФККОЭтоГруппа" id="49">
+															<DataPath>Объект.СписокФККО.ЭтоГруппа</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<ShowInHeader>false</ShowInHeader>
+															<AutoEditMode>true</AutoEditMode>
+															<ValuesPicture>
+																<xr:Ref>StdPicture.LevelDown</xr:Ref>
+																<xr:LoadTransparent>true</xr:LoadTransparent>
+															</ValuesPicture>
+															<ContextMenu name="СписокФККОЭтоГруппаКонтекстноеМеню" id="50"/>
+															<ExtendedTooltip name="СписокФККОЭтоГруппаРасширеннаяПодсказка" id="51"/>
+														</PictureField>
+														<PictureField name="СписокФККОЭтоЭлемент" id="52">
+															<DataPath>Объект.СписокФККО.ЭтоЭлемент</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<ShowInHeader>false</ShowInHeader>
+															<AutoEditMode>true</AutoEditMode>
+															<ValuesPicture>
+																<xr:Ref>StdPicture.Attribute</xr:Ref>
+																<xr:LoadTransparent>true</xr:LoadTransparent>
+															</ValuesPicture>
+															<ContextMenu name="СписокФККОЭтоЭлементКонтекстноеМеню" id="53"/>
+															<ExtendedTooltip name="СписокФККОЭтоЭлементРасширеннаяПодсказка" id="54"/>
+														</PictureField>
+													</ChildItems>
+												</ColumnGroup>
+												<InputField name="СписокФККОКод" id="55">
+													<DataPath>Объект.СписокФККО.Код</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+													<ContextMenu name="СписокФККОКодКонтекстноеМеню" id="56"/>
+													<ExtendedTooltip name="СписокФККОКодРасширеннаяПодсказка" id="57"/>
+												</InputField>
+												<InputField name="СписокФККОКлассОпасности" id="58">
+													<DataPath>Объект.СписокФККО.КлассОпасности</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Класс</v8:content>
+														</v8:item>
+													</Title>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+													<ContextMenu name="СписокФККОКлассОпасностиКонтекстноеМеню" id="59"/>
+													<ExtendedTooltip name="СписокФККОКлассОпасностиРасширеннаяПодсказка" id="60"/>
+												</InputField>
+												<InputField name="СписокФККОНаименование" id="61">
+													<DataPath>Объект.СписокФККО.Наименование</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+													<ContextMenu name="СписокФККОНаименованиеКонтекстноеМеню" id="62"/>
+													<ExtendedTooltip name="СписокФККОНаименованиеРасширеннаяПодсказка" id="63"/>
+												</InputField>
+												<InputField name="СписокФККОПриказ" id="67">
+													<DataPath>Объект.СписокФККО.Приказ</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<Width>25</Width>
+													<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+													<ContextMenu name="СписокФККОПриказКонтекстноеМеню" id="68"/>
+													<ExtendedTooltip name="СписокФККОПриказРасширеннаяПодсказка" id="69"/>
+												</InputField>
+												<InputField name="СписокФККОКодРодитель" id="64">
+													<DataPath>Объект.СписокФККО.КодРодитель</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<EditMode>EnterOnInput</EditMode>
+													<AutoEditMode>true</AutoEditMode>
+													<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+													<ContextMenu name="СписокФККОКодРодительКонтекстноеМеню" id="65"/>
+													<ExtendedTooltip name="СписокФККОКодРодительРасширеннаяПодсказка" id="66"/>
+												</InputField>
+											</ChildItems>
+										</Table>
+										<UsualGroup name="Группа4" id="84">
+											<Group>AlwaysHorizontal</Group>
+											<Representation>WeakSeparation</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="85"/>
+											<ChildItems>
+												<LabelDecoration name="Декорация1" id="86">
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<Title formatted="true">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>&lt;b&gt;&lt;u&gt;Предупреждение.&lt;/&gt;&lt;/&gt; Иерархия в данном справочнике может мешать работе.</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="Декорация1КонтекстноеМеню" id="87"/>
+													<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="88"/>
+												</LabelDecoration>
+												<CheckBoxField name="СоздаватьИерархию" id="81">
+													<DataPath>Объект.СоздаватьИерархию</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Всё равно создать иерархию</v8:content>
+														</v8:item>
+													</Title>
+													<ContextMenu name="СоздаватьИерархиюКонтекстноеМеню" id="82"/>
+													<ExtendedTooltip name="СоздаватьИерархиюРасширеннаяПодсказка" id="83"/>
+												</CheckBoxField>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</Page>
+								<Page name="Группа3" id="76">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Просмотр списка</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<ScrollOnCompress>false</ScrollOnCompress>
+									<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="77"/>
+									<ChildItems>
+										<SpreadSheetDocumentField name="ДанныеМакета" id="78">
+											<DataPath>Объект.ТабличныйДокумент</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<ShowGrid>true</ShowGrid>
+											<ShowHeaders>true</ShowHeaders>
+											<Edit>true</Edit>
+											<ContextMenu name="ДанныеМакетаКонтекстноеМеню" id="79"/>
+											<ExtendedTooltip name="ДанныеМакетаРасширеннаяПодсказка" id="80"/>
+										</SpreadSheetDocumentField>
+									</ChildItems>
+								</Page>
+							</ChildItems>
+						</Pages>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаТаблица" id="13">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа таблица</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа таблица</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="ГруппаТаблицаРасширеннаяПодсказка" id="14"/>
+					<ChildItems>
+						<Button name="ФормаПроверить" id="6">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.Проверить</CommandName>
+							<ExtendedTooltip name="ФормаПроверитьРасширеннаяПодсказка" id="7"/>
+						</Button>
+						<SpreadSheetDocumentField name="ТабличныйДокумент" id="1">
+							<DataPath>Объект.ТабличныйДокумент</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ShowGrid>true</ShowGrid>
+							<VerticalScrollBar>true</VerticalScrollBar>
+							<HorizontalScrollBar>true</HorizontalScrollBar>
+							<Edit>true</Edit>
+							<ContextMenu name="ТабличныйДокументКонтекстноеМеню" id="2"/>
+							<ExtendedTooltip name="ТабличныйДокументРасширеннаяПодсказка" id="3"/>
+						</SpreadSheetDocumentField>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаФайл" id="15">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа файл</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа файл</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="ГруппаФайлРасширеннаяПодсказка" id="16"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаПутьКФайлу" id="23">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа путь к файлу</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа путь к файлу</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаПутьКФайлуРасширеннаяПодсказка" id="24"/>
+							<ChildItems>
+								<LabelDecoration name="НадписьПутьКФайлу" id="20">
+									<Width>10</Width>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Путь к файлу:</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="НадписьПутьКФайлуКонтекстноеМеню" id="21"/>
+									<ExtendedTooltip name="НадписьПутьКФайлуРасширеннаяПодсказка" id="22"/>
+								</LabelDecoration>
+								<InputField name="ПутьКФайлу" id="17">
+									<DataPath>Объект.ПутьКФайлу</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<ChoiceButton>true</ChoiceButton>
+									<ContextMenu name="ПутьКФайлуКонтекстноеМеню" id="18"/>
+									<ExtendedTooltip name="ПутьКФайлуРасширеннаяПодсказка" id="19"/>
+									<Events>
+										<Event name="StartChoice">ПутьКФайлуНачалоВыбора</Event>
+									</Events>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ргЗагрузкаФККО</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="РежимЗагрузки" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Режим загрузки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>1</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+			<Save>
+				<Field>РежимЗагрузки</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="АдресФайлаВоВременномХранилище" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес файла во временном хранилище</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СписокФККОВыбор</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.СписокФККО.ЭтоГруппа</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ТолькоПросмотр</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="Загрузить" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Загрузить</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="Проверить" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Проверить</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="Заполнить" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Заполнить</Action>
+		</Command>
+		<Command name="ВыбратьВсе" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать все</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать все</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.CheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ВыбратьВсе</Action>
+		</Command>
+	</Commands>
+</Form>

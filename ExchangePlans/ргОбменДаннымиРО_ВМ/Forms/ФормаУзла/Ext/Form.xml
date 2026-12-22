@@ -1,0 +1,508 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>LockOwner</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="AfterWrite">ПослеЗаписи</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
+		<Event name="OnWriteAtServer">ПриЗаписиНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ОбменПоРасписанию" id="91">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обмен по расписанию</v8:content>
+				</v8:item>
+			</Title>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ОбменПоРасписаниюExtendedTooltip" id="92"/>
+			<ChildItems>
+				<CheckBoxField name="ИспользоватьРегламентноеЗадание" id="93">
+					<DataPath>Объект.ИспользоватьРегламентноеЗадание</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Автоматически по расписанию:</v8:content>
+						</v8:item>
+					</Title>
+					<TitleLocation>Right</TitleLocation>
+					<ContextMenu name="ИспользоватьРегламентноеЗаданиеКонтекстноеМеню" id="94"/>
+					<ExtendedTooltip name="ИспользоватьРегламентноеЗаданиеExtendedTooltip" id="95"/>
+					<Events>
+						<Event name="OnChange">ИспользоватьРегламентноеЗаданиеПриИзменении</Event>
+					</Events>
+				</CheckBoxField>
+				<Button name="НастроитьРасписаниеРегламентногоЗадания" id="96">
+					<Type>Hyperlink</Type>
+					<SkipOnInput>false</SkipOnInput>
+					<CommandName>Form.Command.НастроитьРасписаниеРегламентногоЗадания</CommandName>
+					<ExtendedTooltip name="НастроитьРасписаниеРегламентногоЗаданияExtendedTooltip" id="97"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаКодНаименование" id="40">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа код наименование</v8:content>
+				</v8:item>
+			</Title>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаКодНаименованиеExtendedTooltip" id="41"/>
+			<ChildItems>
+				<InputField name="Наименование" id="42">
+					<DataPath>Объект.Description</DataPath>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наименование узла обмена</v8:content>
+						</v8:item>
+					</ToolTip>
+					<EditMode>EnterOnInput</EditMode>
+					<MarkRequiredComplete>false</MarkRequiredComplete>
+					<AutoEditMode>true</AutoEditMode>
+					<Width>25</Width>
+					<MaxWidth>25</MaxWidth>
+					<AutoMarkIncomplete>false</AutoMarkIncomplete>
+					<ContextMenu name="НаименованиеКонтекстноеМеню" id="43"/>
+					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="44"/>
+				</InputField>
+				<InputField name="Код" id="45">
+					<DataPath>Объект.Code</DataPath>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Код узла обмена</v8:content>
+						</v8:item>
+					</ToolTip>
+					<WarningOnEditRepresentation>Show</WarningOnEditRepresentation>
+					<EditMode>EnterOnInput</EditMode>
+					<MarkRequiredComplete>false</MarkRequiredComplete>
+					<AutoEditMode>true</AutoEditMode>
+					<AutoMarkIncomplete>false</AutoMarkIncomplete>
+					<ContextMenu name="КодКонтекстноеМеню" id="46"/>
+					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="47"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<LabelDecoration name="ДекорацияЭтотУзел" id="78">
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<TextColor>style:ПоясняющийТекст</TextColor>
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Этот узел. Настройки подключения и остальные параметры обмена задаются только для удалённых узлов.
+</v8:content>
+				</v8:item>
+			</Title>
+			<TitleHeight>2</TitleHeight>
+			<ContextMenu name="ДекорацияЭтотУзелКонтекстноеМеню" id="79"/>
+			<ExtendedTooltip name="ДекорацияЭтотУзелРасширеннаяПодсказка" id="80"/>
+		</LabelDecoration>
+		<LabelDecoration name="ДекорацияПолноправныйПользователь" id="84">
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<TextColor>style:ПоясняющийТекст</TextColor>
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройки доступны для редактирования только полноправным пользователям.</v8:content>
+				</v8:item>
+			</Title>
+			<TitleHeight>1</TitleHeight>
+			<ContextMenu name="ДекорацияПолноправныйПользовательКонтекстноеМеню" id="85"/>
+			<ExtendedTooltip name="ДекорацияПолноправныйПользовательРасширеннаяПодсказка" id="86"/>
+		</LabelDecoration>
+		<UsualGroup name="ГруппаНастройкиУдаленногоУзла" id="76">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа настройки удаленного узла</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа настройки удаленного узла</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаНастройкиУдаленногоУзлаРасширеннаяПодсказка" id="77"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаПартнерКонтрагент" id="56">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа партнер контрагент</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа партнер контрагент</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаПартнерКонтрагентРасширеннаяПодсказка" id="57"/>
+					<ChildItems>
+						<InputField name="Контрагент" id="13">
+							<DataPath>Объект.Контрагент</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="КонтрагентКонтекстноеМеню" id="14"/>
+							<ExtendedTooltip name="КонтрагентРасширеннаяПодсказка" id="15"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаНастройкиПодключения" id="38">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа настройки подключения</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа настройки подключения</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<United>false</United>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаНастройкиПодключенияРасширеннаяПодсказка" id="39"/>
+					<ChildItems>
+						<InputField name="АдресWSDL" id="16">
+							<DataPath>Объект.АдресWSDL</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="АдресWSDLКонтекстноеМеню" id="17"/>
+							<ExtendedTooltip name="АдресWSDLРасширеннаяПодсказка" id="18"/>
+						</InputField>
+						<UsualGroup name="ГруппаИмяПользователяПароль" id="54">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа имя пользователя пароль</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа имя пользователя пароль</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаИмяПользователяПарольРасширеннаяПодсказка" id="55"/>
+							<ChildItems>
+								<InputField name="ИмяПользователя" id="19">
+									<DataPath>Объект.ИмяПользователя</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoEditMode>true</AutoEditMode>
+									<Width>30</Width>
+									<MaxWidth>20</MaxWidth>
+									<ContextMenu name="ИмяПользователяКонтекстноеМеню" id="20"/>
+									<ExtendedTooltip name="ИмяПользователяРасширеннаяПодсказка" id="21"/>
+								</InputField>
+								<UsualGroup name="ГруппаПароль" id="89">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа пароль</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа пароль</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>AlwaysHorizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаПарольРасширеннаяПодсказка" id="90"/>
+									<ChildItems>
+										<InputField name="Пароль" id="22">
+											<DataPath>Пароль</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoEditMode>true</AutoEditMode>
+											<Width>26</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>26</MaxWidth>
+											<PasswordMode>true</PasswordMode>
+											<ContextMenu name="ПарольКонтекстноеМеню" id="23"/>
+											<ExtendedTooltip name="ПарольРасширеннаяПодсказка" id="24"/>
+											<Events>
+												<Event name="OnChange">ПарольПриИзменении</Event>
+											</Events>
+										</InputField>
+										<Button name="ПоказатьСкрытьПароль" id="87">
+											<Type>UsualButton</Type>
+											<Width>13</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>13</MaxWidth>
+											<Check>true</Check>
+											<CommandName>Form.Command.ПоказатьСкрытьПароль</CommandName>
+											<ExtendedTooltip name="ПоказатьСкрытьПарольРасширеннаяПодсказка" id="88"/>
+										</Button>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+				<InputField name="ВерсияОбмена" id="98">
+					<DataPath>Объект.ВерсияОбмена</DataPath>
+					<ListChoiceMode>true</ListChoiceMode>
+					<ChooseType>false</ChooseType>
+					<ChoiceList>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>Версия 1.0.0.1</v8:content>
+									</v8:item>
+								</Presentation>
+								<Value xsi:type="xs:string">1.0.0.1</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>Версия 1.0.0.2</v8:content>
+									</v8:item>
+								</Presentation>
+								<Value xsi:type="xs:string">1.0.0.2</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>Версия 1.0.0.3</v8:content>
+									</v8:item>
+								</Presentation>
+								<Value xsi:type="xs:string">1.0.0.3</Value>
+							</xr:Value>
+						</xr:Item>
+					</ChoiceList>
+					<ContextMenu name="ВерсияОбменаКонтекстноеМеню" id="99"/>
+					<ExtendedTooltip name="ВерсияОбменаРасширеннаяПодсказка" id="100"/>
+				</InputField>
+				<UsualGroup name="ГруппаНомераСообщений" id="66">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа номера сообщений</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа номера сообщений</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>AlwaysHorizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаНомераСообщенийРасширеннаяПодсказка" id="67"/>
+					<ChildItems>
+						<InputField name="НомерПринятого" id="63">
+							<DataPath>Объект.ReceivedNo</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Номер принятого</v8:content>
+								</v8:item>
+							</Title>
+							<Width>7</Width>
+							<ContextMenu name="НомерПринятогоКонтекстноеМеню" id="64"/>
+							<ExtendedTooltip name="НомерПринятогоРасширеннаяПодсказка" id="65"/>
+						</InputField>
+						<InputField name="НомерОтправленного" id="60">
+							<DataPath>Объект.SentNo</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Номер отправленного</v8:content>
+								</v8:item>
+							</Title>
+							<WarningOnEdit>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Редактирование номеров принятого и отправленного сообщения могут привести к нарушению последовательности обмена данными</v8:content>
+								</v8:item>
+							</WarningOnEdit>
+							<Width>7</Width>
+							<ContextMenu name="НомерОтправленногоКонтекстноеМеню" id="61"/>
+							<ExtendedTooltip name="НомерОтправленногоРасширеннаяПодсказка" id="62"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<CheckBoxField name="СопоставлятьОбъектыИнформационныхБаз" id="81">
+					<DataPath>Объект.СопоставлятьОбъектыИнформационныхБаз</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<ContextMenu name="СопоставлятьОбъектыИнформационныхБазКонтекстноеМеню" id="82"/>
+					<ExtendedTooltip name="СопоставлятьОбъектыИнформационныхБазРасширеннаяПодсказка" id="83"/>
+				</CheckBoxField>
+				<LabelField name="ДатаЗагрузкиПодтверждения" id="68">
+					<DataPath>Объект.ДатаЗагрузкиПодтверждения</DataPath>
+					<TitleHeight>2</TitleHeight>
+					<ContextMenu name="ДатаЗагрузкиПодтвержденияКонтекстноеМеню" id="69"/>
+					<ExtendedTooltip name="ДатаЗагрузкиПодтвержденияРасширеннаяПодсказка" id="70"/>
+				</LabelField>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:ExchangePlanObject.ргОбменДаннымиРО_ВМ</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="Пароль" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пароль</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПарольИзменен" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пароль изменен</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="РасписаниеРегламентногоЗадания" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Расписание регламентного задания</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ПоказатьСкрытьПароль" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать пароль</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать скрыть пароль</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПоказатьСкрытьПароль</Action>
+		</Command>
+		<Command name="НастроитьРасписаниеРегламентногоЗадания" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настроить расписание регламентного задания</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настроить расписание регламентного задания</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.SetTime</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>НастроитьРасписаниеРегламентногоЗадания</Action>
+		</Command>
+	</Commands>
+	<CommandInterface>
+		<NavigationPanel>
+			<Item>
+				<Command>4:d83d3a46-3bd2-4688-80cd-26d9a36ce081</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>3:d71dad9b-5087-4605-abd9-c370daa46f6d</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>InformationRegister.ргНесогласованныеОбъемыРО.StandardCommand.OpenByValue.Узел</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</NavigationPanel>
+		<CommandBar>
+			<Item>
+				<Command>ExchangePlan.ргОбменДаннымиРО_ВМ.Command.ЗагрузитьИзменения</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormCommandBarImportant</CommandGroup>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</CommandBar>
+	</CommandInterface>
+</Form>

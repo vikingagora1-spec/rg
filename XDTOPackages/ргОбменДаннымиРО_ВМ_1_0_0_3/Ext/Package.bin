@@ -1,0 +1,388 @@
+﻿<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" elementFormQualified="true" attributeFormQualified="false">
+	<valueType name="UUID" base="xs:string" variety="Atomic" minLength="36" maxLength="36"/>
+	<valueType name="ВидыНоменклатуры" base="xs:string" variety="Atomic">
+		<enumeration>Отход</enumeration>
+		<enumeration>Вторсырье</enumeration>
+		<enumeration>Прочее</enumeration>
+		<enumeration>ПустаяСсылка</enumeration>
+	</valueType>
+	<valueType name="ВидыОперацийПоЗаявкеНаВывозМусора" base="xs:string" variety="Atomic">
+		<enumeration>Вывоз</enumeration>
+		<enumeration>Отмена</enumeration>
+		<enumeration>ВывозПоСрыву</enumeration>
+		<enumeration>ПустаяСсылка</enumeration>
+		<enumeration xsi:type="xs:string">ВывозВозчика</enumeration>
+		<enumeration xsi:type="xs:string">ОтменаВозчика</enumeration>
+		<enumeration xsi:type="xs:string">ВывозПоСрывуВозчика</enumeration>
+	</valueType>
+	<valueType name="ВидыОперацийСТарой" base="xs:string" variety="Atomic">
+		<enumeration>Пустой</enumeration>
+		<enumeration>Полный</enumeration>
+		<enumeration>Обмен</enumeration>
+		<enumeration>ОбменСВозвратом</enumeration>
+		<enumeration>ЗагрузкаСразу</enumeration>
+		<enumeration>ПустаяСсылка</enumeration>
+	</valueType>
+	<valueType name="ВидыСбораНоменклатуры" base="xs:string" variety="Atomic">
+		<enumeration>Контейнерный</enumeration>
+		<enumeration>Бесконтейнерный</enumeration>
+		<enumeration>Крупногабаритный</enumeration>
+		<enumeration>ПустаяСсылка</enumeration>
+	</valueType>
+	<valueType name="ДействияИзмененийУсловийОбслуживания" base="xs:string" variety="Atomic">
+		<enumeration>Добавить</enumeration>
+		<enumeration>Изменить</enumeration>
+		<enumeration>Удалить</enumeration>
+		<enumeration>ПустаяСсылка</enumeration>
+	</valueType>
+	<valueType name="ДниНедели" base="xs:string" variety="Atomic">
+		<enumeration>Понедельник</enumeration>
+		<enumeration>Вторник</enumeration>
+		<enumeration>Среда</enumeration>
+		<enumeration>Четверг</enumeration>
+		<enumeration>Пятница</enumeration>
+		<enumeration>Суббота</enumeration>
+		<enumeration>Воскресенье</enumeration>
+		<enumeration>ПустаяСсылка</enumeration>
+	</valueType>
+	<valueType name="ИНН" base="xs:string" variety="Atomic" maxLength="12"/>
+	<valueType name="Периодичность" base="xs:string" variety="Atomic">
+		<enumeration>День</enumeration>
+		<enumeration>Неделя</enumeration>
+		<enumeration>Декада</enumeration>
+		<enumeration>Месяц</enumeration>
+		<enumeration>Квартал</enumeration>
+		<enumeration>Полугодие</enumeration>
+		<enumeration>Год</enumeration>
+		<enumeration>ПустаяСсылка</enumeration>
+	</valueType>
+	<valueType name="СпособыНакопления" base="xs:string" variety="Atomic">
+		<enumeration>Лимит</enumeration>
+		<enumeration>ЛимитФакт</enumeration>
+		<enumeration>ФактЛимит</enumeration>
+		<enumeration>Факт</enumeration>
+		<enumeration>Мультилимит</enumeration>
+		<enumeration>ПустаяСсылка</enumeration>
+	</valueType>
+	<valueType name="СпособыРасчетаУслуг" base="xs:string" variety="Atomic">
+		<enumeration>ПоТаре</enumeration>
+		<enumeration>ПоОбъему</enumeration>
+		<enumeration>ПоВесу</enumeration>
+		<enumeration>ПустаяСсылка</enumeration>
+	</valueType>
+	<valueType name="ТипыНоменклатуры" base="xs:string" variety="Atomic">
+		<enumeration>Товар</enumeration>
+		<enumeration>Услуга</enumeration>
+		<enumeration>Работа</enumeration>
+		<enumeration>ПустаяСсылка</enumeration>
+	</valueType>
+	<valueType name="ТипыФотографий" base="xs:string" variety="Atomic">
+		<enumeration xsi:type="xs:string">До</enumeration>
+		<enumeration xsi:type="xs:string">После</enumeration>
+		<enumeration xsi:type="xs:string">Срыв</enumeration>
+		<enumeration xsi:type="xs:string">Мастер</enumeration>
+		<enumeration xsi:type="xs:string">Завал</enumeration>
+		<enumeration xsi:type="xs:string">Другое</enumeration>
+	</valueType>
+	<objectType name="DataPackage">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Автомашины" type="d3p1:АвтомашиныСписок" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ЗаключениеДоговоровПодряда" type="d3p1:ЗаключениеДоговоровПодрядаСписок" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ЗаявкиНаВывозМусора" type="d3p1:ЗаявкиНаВывозМусораСписок" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="МаршрутныеЖурналы" type="d3p1:МаршрутныйЖурналСписок" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ДоговорыКонтрагентов" type="d3p1:ДоговорыКонтрагентовСписок" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ЕдиницыИзмерения" type="d3p1:ЕдиницыИзмеренияСписок" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Контрагенты" type="d3p1:КонтрагентыСписок" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Номенклатура" type="d3p1:НоменклатураСписок" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Площадки" type="d3p1:ПлощадкиСписок" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Полигоны" type="d3p1:ПолигоныСписок" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ТипыАвтомашин" type="d3p1:ТипыАвтомашинСписок" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ТипыКонтейнернойПлощадки" type="d3p1:ТипыКонтейнернойПлощадкиСписок" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ТипыТары" type="d3p1:ТипыТарыСписок" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Файлы" type="d3p1:ФайлыСписок" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="ExchangePackage">
+		<property name="SourceNodeId" type="xs:string"/>
+		<property name="NodeID" type="xs:string"/>
+		<property name="Confirmation" type="xs:base64Binary"/>
+		<property name="Data" type="xs:base64Binary" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="БазовыйТипДокументов">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="УИД" type="d3p1:UUID" lowerBound="1" form="Attribute"/>
+		<property name="Дата" type="xs:dateTime" lowerBound="1" form="Attribute"/>
+		<property name="Номер" type="xs:string" lowerBound="1" form="Attribute"/>
+		<property name="ЗначениеПометкаУдаления" type="xs:boolean" lowerBound="0" nillable="true" form="Attribute"/>
+		<property name="ОбъектИзменен" type="xs:boolean" lowerBound="0" nillable="true" form="Attribute"/>
+		<property name="Проведен" type="xs:boolean" lowerBound="0" nillable="true" form="Attribute"/>
+		<property name="Комментарий" type="xs:string" lowerBound="0" nillable="true" form="Attribute"/>
+	</objectType>
+	<objectType name="БазовыйТипСправочников">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="УИД" type="d3p1:UUID" lowerBound="1" form="Attribute"/>
+		<property name="Код" type="xs:string" lowerBound="0" nillable="true" form="Attribute"/>
+		<property name="Наименование" type="xs:string" lowerBound="0" nillable="true" form="Attribute"/>
+		<property name="ЗначениеПометкаУдаления" type="xs:boolean" lowerBound="0" nillable="true" form="Attribute"/>
+		<property name="ОбъектИзменен" type="xs:boolean" lowerBound="0" nillable="true" form="Attribute"/>
+	</objectType>
+	<objectType name="БазовыйТипТабличныхЧастейГрафикаВывоза">
+		<property name="ИдентификаторПериода" type="xs:int" lowerBound="1" form="Attribute"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Автомашина" base="d2p1:БазовыйТипСправочников">
+		<property name="ГосударственныйНомер" type="xs:string" lowerBound="0" nillable="true" form="Attribute"/>
+		<property name="ТипАвтомашины" type="xs:string" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="АвтомашиныСписок">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Автомашина" type="d3p1:Автомашина" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ДоговорКонтрагента" base="d2p1:БазовыйТипСправочников">
+		<property name="Дата" type="xs:date" lowerBound="0" nillable="true"/>
+		<property name="Номер" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="ДоговорПодписан" type="xs:boolean" lowerBound="0" nillable="true"/>
+		<property name="Заключен" type="xs:boolean" lowerBound="0" nillable="true"/>
+		<property name="ОтражатьВБухгалтерскомУчете" type="xs:boolean" lowerBound="0" nillable="true"/>
+		<property name="ОплатаЗаТару" type="d2p1:СпособыРасчетаУслуг" lowerBound="0"/>
+		<property name="ДатаЗаключения" type="xs:date" lowerBound="0" nillable="true"/>
+		<property name="СрокДействия" type="xs:dateTime" lowerBound="0" nillable="true"/>
+		<property name="ВалютаРасчетов" type="xs:string" lowerBound="0"/>
+		<property name="ДатаДоговора" type="xs:date" lowerBound="0" nillable="true"/>
+		<property name="ИНН" type="d2p1:ИНН" lowerBound="0"/>
+		<property name="КПП" type="xs:string" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="ДоговорыКонтрагентовСписок">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ДоговорКонтрагента" type="d3p1:ДоговорКонтрагента" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ЕдиницаИзмерения" base="d2p1:БазовыйТипСправочников">
+		<property name="ВладелецНоменклатура" type="d2p1:Номенклатура" lowerBound="0" nillable="true"/>
+		<property name="Коэффициент" type="xs:double"/>
+		<property name="КодПоКлассификатору" type="xs:string" lowerBound="0" upperBound="1" nillable="true"/>
+		<property name="НаименованиеПоКлассификатору" type="xs:string" lowerBound="0" upperBound="1" nillable="true"/>
+	</objectType>
+	<objectType name="ЕдиницыИзмеренияСписок">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ЕдиницаИзмерения" type="d3p1:ЕдиницаИзмерения" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ЗаключениеДоговораПодряда" base="d2p1:БазовыйТипДокументов">
+		<property name="ДатаНачалаДействия" type="xs:date" lowerBound="1" form="Attribute"/>
+		<property name="ДатаОкончанияДействия" type="xs:date" lowerBound="1" form="Attribute"/>
+		<property name="ДоговорКонтрагента" type="d2p1:ДоговорКонтрагента"/>
+		<property name="ТаблицаПлощадок" type="d2p1:УсловияОбслуживанияСписок" nillable="true"/>
+	</objectType>
+	<objectType name="ЗаключениеДоговоровПодрядаСписок">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ЗаключениеДоговораПодряда" type="d3p1:ЗаключениеДоговораПодряда" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="УсловияОбслуживанияСтрока">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Событие" type="d3p1:ДействияИзмененийУсловийОбслуживания" lowerBound="1" form="Attribute"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ТипАвтомашины" type="d3p1:ТипАвтомашины"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ВидРабот" type="d3p1:Номенклатура"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Площадка" type="d3p1:Площадка"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="СпособНакопления" type="d3p1:СпособыНакопления"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Полигон" type="d3p1:Полигон" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ГрафикВывоза" type="d3p1:КонструкторГрафиковВывоза" lowerBound="0" nillable="true"/>
+		<property name="КоличествоУстановлено" type="xs:double" lowerBound="0" form="Attribute"/>
+		<property name="Количество" type="xs:double" lowerBound="0" form="Attribute"/>
+		<property name="Объем" type="xs:double" lowerBound="0" form="Attribute"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ВидОперацииСТарой" type="d3p1:ВидыОперацийСТарой" lowerBound="0" form="Attribute"/>
+		<property name="КоличествоДнейДляВывозаПолнойТары" type="xs:int" lowerBound="0" form="Attribute"/>
+		<property name="ВремяУстановки" type="xs:time" lowerBound="0" form="Attribute"/>
+		<property name="ВремяВывоза" type="xs:time" lowerBound="0" form="Attribute"/>
+		<property name="Примечание" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Отходообразователь" type="d3p1:Контрагент" lowerBound="0" nillable="true"/>
+		<property name="ДатаНачалаДействия" type="xs:date" lowerBound="0" nillable="true"/>
+		<property name="ДатаОкончанияДействия" type="xs:date" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="УсловияОбслуживанияСписок">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="УсловияОбслуживания" type="d3p1:УсловияОбслуживанияСтрока" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ЗаявкаНаВывозМусора" base="d2p1:БазовыйТипДокументов">
+		<property name="ВидОперации" type="d2p1:ВидыОперацийПоЗаявкеНаВывозМусора" lowerBound="0" nillable="true"/>
+		<property name="Контакты" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="ДоговорКонтрагента" type="d2p1:ДоговорКонтрагента" lowerBound="0" nillable="true"/>
+		<property name="ТаблицаПлощадок" type="d2p1:ТаблицаПлощадокСписок" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="ЗаявкиНаВывозМусораСписок">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ЗаявкаНаВывозМусора" type="d3p1:ЗаявкаНаВывозМусора" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="КонструкторГрафиковВывоза" base="d2p1:БазовыйТипСправочников">
+		<property name="НаименованиеПолное" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="КоличествоВГрафике" type="xs:boolean"/>
+		<property name="ТаблицаПериодов" type="d2p1:ПериодыГрафикаСписок" lowerBound="0"/>
+		<property name="ТаблицаДней" type="d2p1:ДниГрафикаСписок" lowerBound="0"/>
+		<property name="ТаблицаЧисел" type="d2p1:ЧислаГрафикаСписок" lowerBound="0"/>
+		<property name="ТаблицаДат" type="d2p1:ДатыГрафикаСписок" lowerBound="0"/>
+		<property name="ТаблицаИсключений" type="d2p1:ДатыГрафикаСписок" lowerBound="0"/>
+		<property name="ТаблицаДополнений" type="d2p1:ДатыГрафикаСписок" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ДатыГрафикаСтрока" base="d2p1:БазовыйТипТабличныхЧастейГрафикаВывоза">
+		<property name="Дата" type="xs:date" lowerBound="0" form="Attribute"/>
+		<property name="Количество" type="xs:double" lowerBound="0" form="Attribute"/>
+	</objectType>
+	<objectType name="ДатыГрафикаСписок">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ДатыГрафика" type="d3p1:ДатыГрафикаСтрока" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ДниГрафикаСтрока" base="d2p1:БазовыйТипТабличныхЧастейГрафикаВывоза">
+		<property name="НомерНедели" type="xs:int" lowerBound="0" form="Attribute"/>
+		<property name="ФлагЧередования" type="xs:boolean" lowerBound="0" form="Attribute"/>
+		<property name="КаждыеДни" type="xs:int" lowerBound="0" form="Attribute"/>
+		<property name="ЧерезДни" type="xs:int" lowerBound="0" form="Attribute"/>
+		<property name="Количество" type="xs:double" lowerBound="0" form="Attribute"/>
+		<property name="ДеньНедели" type="d2p1:ДниНедели" lowerBound="0" form="Attribute"/>
+	</objectType>
+	<objectType name="ДниГрафикаСписок">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ДниГрафика" type="d3p1:ДниГрафикаСтрока" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ПериодыГрафикаСтрока" base="d2p1:БазовыйТипТабличныхЧастейГрафикаВывоза">
+		<property name="НачалоПериода" type="xs:date" lowerBound="0" form="Attribute"/>
+		<property name="КонецПериода" type="xs:date" lowerBound="0" form="Attribute"/>
+		<property name="ПериодичностьВывоза" type="d2p1:Периодичность" lowerBound="0" form="Attribute"/>
+		<property name="ПоЗаявкам" type="xs:boolean" lowerBound="0" form="Attribute"/>
+		<property name="ФлагЧередование" type="xs:boolean" lowerBound="0" form="Attribute"/>
+		<property name="КаждыеДни" type="xs:int" lowerBound="0" form="Attribute"/>
+		<property name="ЧерезДни" type="xs:int" lowerBound="0" form="Attribute"/>
+		<property name="Количество" type="xs:double" lowerBound="0" form="Attribute"/>
+	</objectType>
+	<objectType name="ПериодыГрафикаСписок">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ПериодыГрафика" type="d3p1:ПериодыГрафикаСтрока" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ЧислаГрафикаСтрока" base="d2p1:БазовыйТипТабличныхЧастейГрафикаВывоза">
+		<property name="ЧислоМесяца" type="xs:int" lowerBound="0" form="Attribute"/>
+	</objectType>
+	<objectType name="ЧислаГрафикаСписок">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ЧислаГрафика" type="d3p1:ЧислаГрафикаСтрока" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Контрагент" base="d2p1:БазовыйТипСправочников">
+		<property name="НаименованиеПолное" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="ИНН" type="d2p1:ИНН" lowerBound="0" nillable="true"/>
+		<property name="КПП" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="Адрес" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="Телефон" type="xs:string" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="КонтрагентыСписок">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Контрагент" type="d3p1:Контрагент" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="МаршрутныйЖурнал" base="d2p1:БазовыйТипДокументов">
+		<property name="ДоговорРегиональногоСПодрядчиком" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="Маршруты" type="d2p1:МаршрутыСписок" lowerBound="0" nillable="true"/>
+		<property name="Фотографии" type="d2p1:ФайлыСписок" lowerBound="0" nillable="true"/>
+		<property name="ДанныеПосещений" type="d2p1:ВыездыНаПлощадку" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="МаршрутныйЖурналСписок">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="МаршрутныйЖурнал" type="d3p1:МаршрутныйЖурнал" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="МаршрутыСтрока">
+		<property name="ДатаВыезда" type="xs:dateTime" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Автомашина" type="d3p1:Автомашина" lowerBound="0" nillable="true"/>
+		<property name="ФИОВодителя" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="КоличествоРейсов" type="xs:int" lowerBound="0" nillable="true"/>
+		<property name="Площадка" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="ОбъемФакт" type="xs:double" lowerBound="0" nillable="true"/>
+		<property name="КоличествоКонтейнеровФакт" type="xs:double" lowerBound="0" nillable="true"/>
+		<property name="ОбъемТары" type="xs:double" lowerBound="0" nillable="true"/>
+		<property name="Полигон" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="ДатаВыгрузки" type="xs:dateTime" lowerBound="0" nillable="true"/>
+		<property name="КоличествоУтилизированныхОтходов" type="xs:double" lowerBound="0" nillable="true"/>
+		<property name="Отходообразователь" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="ПримечаниеРегиональногоОператора" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="ПримечаниеВозчика" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="ПринятыйОбъем" type="xs:double" lowerBound="0" nillable="true"/>
+		<property name="ИдентификаторСтроки" type="xs:string" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ВидСбораНоменклатуры" type="d3p1:ВидыСбораНоменклатуры" lowerBound="0" nillable="true"/>
+		<property name="ТипТары" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="ИдентификаторМаршрутногоЖурнала" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="НаименованиеПолигона" type="xs:string" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="МаршрутыСписок">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Маршрут" type="d3p1:МаршрутыСтрока" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="ВыездНаПлощадкуСтрока">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Автомашина" type="d3p1:Автомашина"/>
+		<property name="ДатаВывоза" type="xs:date"/>
+		<property name="Площадка" type="xs:string"/>
+		<property name="ВыполненоПоМониторингу" type="xs:boolean" lowerBound="0" nillable="true"/>
+		<property name="ДатаПрибытияПоМониторингу" type="xs:dateTime" lowerBound="0" nillable="true"/>
+		<property name="ДатаУбытияПоМониторингу" type="xs:dateTime" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="ВыездыНаПлощадку">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Выезды" type="d3p1:ВыездНаПлощадкуСтрока" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Номенклатура" base="d2p1:БазовыйТипСправочников">
+		<property name="НаименованиеПолное" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="ТипНоменклатуры" type="d2p1:ТипыНоменклатуры" lowerBound="0" nillable="true"/>
+		<property name="РаспределятьПоУслугам" type="xs:boolean" lowerBound="0" nillable="true"/>
+		<property name="НеУчитыватьПриРасчетеОбъемаВПЛ" type="xs:boolean" lowerBound="0" nillable="true"/>
+		<property name="УчетОстатков" type="d2p1:СпособыРасчетаУслуг" lowerBound="0" nillable="true"/>
+		<property name="ВидНоменклатуры" type="d2p1:ВидыНоменклатуры" lowerBound="0" nillable="true"/>
+		<property name="ВидСбораНоменклатуры" type="d2p1:ВидыСбораНоменклатуры" lowerBound="0" nillable="true"/>
+		<property name="ЕдиницаИзмерения" type="d2p1:ЕдиницаИзмерения" lowerBound="0" nillable="true"/>
+		<property name="УпаковкиЕдиницыИзмерения" type="d2p1:ЕдиницыИзмеренияСписок" lowerBound="0" nillable="true"/>
+		<property name="ТипТары" type="d2p1:ТипТары" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="НоменклатураСписок">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Номенклатура" type="d3p1:Номенклатура" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Площадка" base="d2p1:БазовыйТипСправочников">
+		<property name="Регион" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="Район" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="ОкругАдреса" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="Город" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="ВнутригРайон" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="НаселенныйПункт" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="Улица" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="Дом" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="Широта" type="xs:double" lowerBound="0" nillable="true"/>
+		<property name="Долгота" type="xs:double" lowerBound="0" nillable="true"/>
+		<property name="РадиусПосещения" type="xs:double" lowerBound="0" nillable="true"/>
+		<property name="ТипКонтейнернойПлощадки" type="d2p1:ТипКонтейнернойПлощадки" lowerBound="0" nillable="true"/>
+		<property name="Комментарий" type="xs:string" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="ПлощадкиСписок">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Площадки" type="d3p1:Площадка" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Полигон" base="d2p1:БазовыйТипСправочников">
+		<property name="Площадка" type="d2p1:Площадка" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="ПолигоныСписок">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Полигон" type="d3p1:Полигон" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ТаблицаПлощадокСтрока">
+		<property name="ДатаВывоза" type="xs:dateTime" nillable="true"/>
+		<property name="Отходообразователь"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ТипАвтомашины" type="d3p1:ТипАвтомашины"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ВидРабот" type="d3p1:Номенклатура"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Площадка" type="d3p1:Площадка" nillable="true"/>
+		<property name="Количество" type="xs:double" nillable="true"/>
+		<property name="Объем" type="xs:double" nillable="true"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Полигон" type="d3p1:Полигон" nillable="true"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ВидОперацииСТарой" type="d3p1:ВидыОперацийСТарой" nillable="true"/>
+		<property name="КоличествоДнейДляВывозаПолнойТары" type="xs:int" nillable="true"/>
+		<property name="ВремяУстановки" type="xs:dateTime" nillable="true"/>
+		<property name="ВремяВывоза" type="xs:dateTime" nillable="true"/>
+		<property name="Примечание" type="xs:string" nillable="true"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ЗаявкаНаВывозМусораОснование" type="d3p1:ЗаявкаНаВывозМусора" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="ТаблицаПлощадокСписок">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ТаблицаПлощадок" type="d3p1:ТаблицаПлощадокСтрока" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ТипАвтомашины" base="d2p1:БазовыйТипСправочников"/>
+	<objectType name="ТипыАвтомашинСписок">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ТипАвтомашины" type="d3p1:ТипАвтомашины" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ТипКонтейнернойПлощадки" base="d2p1:БазовыйТипСправочников"/>
+	<objectType name="ТипыКонтейнернойПлощадкиСписок">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ТипКонтейнернойПлощадки" type="d3p1:ТипКонтейнернойПлощадки" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ТипТары" base="d2p1:БазовыйТипСправочников"/>
+	<objectType name="ТипыТарыСписок">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ТипТары" type="d3p1:ТипТары" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ФайлСтрока">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ФайлФотография" type="d3p1:Фотография" lowerBound="0" nillable="true"/>
+		<property name="ИдентификаторСтроки" type="xs:string" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="ТипФотографии" type="d3p1:ТипыФотографий" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="ФайлыСписок">
+		<property xmlns:d3p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Файлы" type="d3p1:ФайлСтрока" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://www.rg-soft.ru/exchangeRO_GC_1_0_0_3" name="Фотография" base="d2p1:БазовыйТипСправочников">
+		<property name="ДатаСоздания" type="xs:dateTime" nillable="true"/>
+		<property name="ДатаМодификацииУниверсальная" type="xs:dateTime" nillable="true"/>
+		<property name="ДвоичныеДанныеФайла" type="xs:base64Binary"/>
+		<property name="Расширение" type="xs:string"/>
+	</objectType>
+</package>

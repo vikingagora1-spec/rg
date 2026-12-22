@@ -1,0 +1,541 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>DontBlock</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаСгенерироватьQRКод" id="9">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.СгенерироватьQRКод</CommandName>
+				<ButtonImportance>Main</ButtonImportance>
+				<ExtendedTooltip name="ФормаСгенерироватьQRКодРасширеннаяПодсказка" id="10"/>
+			</Button>
+			<Button name="ФормаСохранить" id="50">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Сохранить</CommandName>
+				<ExtendedTooltip name="ФормаСохранитьРасширеннаяПодсказка" id="51"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаНастройкиМП4" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа настройки м п4</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа настройки м п4</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаНастройкиМП4РасширеннаяПодсказка" id="8"/>
+			<ChildItems>
+				<CheckBoxField name="ИспользоватьДанныеДляПодключенияИзНастроек" id="1">
+					<DataPath>ИспользоватьДанныеДляПодключенияИзНастроек</DataPath>
+					<CheckBoxType>CheckBox</CheckBoxType>
+					<ContextMenu name="ИспользоватьДанныеДляПодключенияИзНастроекКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="ИспользоватьДанныеДляПодключенияИзНастроекРасширеннаяПодсказка" id="3"/>
+					<Events>
+						<Event name="OnChange">ИспользоватьДанныеДляПодключенияИзНастроекПриИзменении</Event>
+					</Events>
+				</CheckBoxField>
+				<RadioButtonField name="ргМП4СпособОбмена" id="4">
+					<DataPath>ргМП4СпособОбмена</DataPath>
+					<RadioButtonType>Auto</RadioButtonType>
+					<ChoiceList>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>Веб-сервис</v8:content>
+									</v8:item>
+								</Presentation>
+								<Value xsi:type="xs:string">Web</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>RabbitMQ</v8:content>
+									</v8:item>
+								</Presentation>
+								<Value xsi:type="xs:string">Rabbit</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>Apache Kafka</v8:content>
+									</v8:item>
+								</Presentation>
+								<Value xsi:type="xs:string">Kafka</Value>
+							</xr:Value>
+						</xr:Item>
+					</ChoiceList>
+					<ContextMenu name="ргМП4СпособОбменаКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="ргМП4СпособОбменаРасширеннаяПодсказка" id="6"/>
+					<Events>
+						<Event name="OnChange">ргМП4СпособОбменаПриИзменении</Event>
+					</Events>
+				</RadioButtonField>
+				<UsualGroup name="ГруппаKafka" id="11">
+					<Visible>false</Visible>
+					<Enabled>false</Enabled>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа kafka</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа kafka</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Height>10</Height>
+					<Group>Vertical</Group>
+					<Representation>WeakSeparation</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаKafkaРасширеннаяПодсказка" id="12"/>
+					<ChildItems>
+						<InputField name="ргМП4KafkaАдресСервера" id="13">
+							<DataPath>ргМП4KafkaАдресСервера</DataPath>
+							<ContextMenu name="ргМП4KafkaАдресСервераКонтекстноеМеню" id="14"/>
+							<ExtendedTooltip name="ргМП4KafkaАдресСервераРасширеннаяПодсказка" id="15"/>
+						</InputField>
+						<InputField name="ргМП4KafkaПорт" id="22">
+							<DataPath>ргМП4KafkaПорт</DataPath>
+							<ContextMenu name="ргМП4KafkaПортКонтекстноеМеню" id="23"/>
+							<ExtendedTooltip name="ргМП4KafkaПортРасширеннаяПодсказка" id="24"/>
+						</InputField>
+						<InputField name="ргМП4KafkaЛогин" id="16">
+							<DataPath>ргМП4KafkaЛогин</DataPath>
+							<ContextMenu name="ргМП4KafkaЛогинКонтекстноеМеню" id="17"/>
+							<ExtendedTooltip name="ргМП4KafkaЛогинРасширеннаяПодсказка" id="18"/>
+						</InputField>
+						<InputField name="ргМП4KafkaПароль" id="19">
+							<DataPath>ргМП4KafkaПароль</DataPath>
+							<ContextMenu name="ргМП4KafkaПарольКонтекстноеМеню" id="20"/>
+							<ExtendedTooltip name="ргМП4KafkaПарольРасширеннаяПодсказка" id="21"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаRabbit" id="25">
+					<Visible>false</Visible>
+					<Enabled>false</Enabled>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа rabbit</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа rabbit</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Height>10</Height>
+					<Group>Vertical</Group>
+					<Representation>WeakSeparation</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаRabbitРасширеннаяПодсказка" id="26"/>
+					<ChildItems>
+						<InputField name="ргМП4RabbitАдресСервера" id="27">
+							<DataPath>ргМП4RabbitАдресСервера</DataPath>
+							<ContextMenu name="ргМП4RabbitАдресСервераКонтекстноеМеню" id="28"/>
+							<ExtendedTooltip name="ргМП4RabbitАдресСервераРасширеннаяПодсказка" id="29"/>
+						</InputField>
+						<InputField name="ргМП4RabbitПорт" id="30">
+							<DataPath>ргМП4RabbitПорт</DataPath>
+							<ContextMenu name="ргМП4RabbitПортКонтекстноеМеню" id="31"/>
+							<ExtendedTooltip name="ргМП4RabbitПортРасширеннаяПодсказка" id="32"/>
+						</InputField>
+						<InputField name="ргМП4RabbitЛогин" id="33">
+							<DataPath>ргМП4RabbitЛогин</DataPath>
+							<ContextMenu name="ргМП4RabbitЛогинКонтекстноеМеню" id="34"/>
+							<ExtendedTooltip name="ргМП4RabbitЛогинРасширеннаяПодсказка" id="35"/>
+						</InputField>
+						<InputField name="ргМП4RabbitПароль" id="36">
+							<DataPath>ргМП4RabbitПароль</DataPath>
+							<ContextMenu name="ргМП4RabbitПарольКонтекстноеМеню" id="37"/>
+							<ExtendedTooltip name="ргМП4RabbitПарольРасширеннаяПодсказка" id="38"/>
+						</InputField>
+						<InputField name="ргМП4RabbitВиртуальныйХост" id="39">
+							<DataPath>ргМП4RabbitВиртуальныйХост</DataPath>
+							<ContextMenu name="ргМП4RabbitВиртуальныйХостКонтекстноеМеню" id="40"/>
+							<ExtendedTooltip name="ргМП4RabbitВиртуальныйХостРасширеннаяПодсказка" id="41"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаWeb" id="42">
+					<Visible>false</Visible>
+					<Enabled>false</Enabled>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа web</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа web</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Height>10</Height>
+					<Group>Vertical</Group>
+					<Representation>WeakSeparation</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаWebРасширеннаяПодсказка" id="43"/>
+					<ChildItems>
+						<InputField name="ргМП4WebАдресСервера" id="44">
+							<DataPath>ргМП4WebАдресСервера</DataPath>
+							<ContextMenu name="ргМП4WebАдресСервераКонтекстноеМеню" id="45"/>
+							<ExtendedTooltip name="ргМП4WebАдресСервераРасширеннаяПодсказка" id="46"/>
+						</InputField>
+						<InputField name="ргМП4WebИмяHTTPМетода" id="58">
+							<DataPath>ргМП4WebИмяHTTPМетода</DataPath>
+							<ContextMenu name="ргМП4WebИмяHTTPМетодаКонтекстноеМеню" id="59"/>
+							<ExtendedTooltip name="ргМП4WebИмяHTTPМетодаРасширеннаяПодсказка" id="60"/>
+						</InputField>
+						<InputField name="ргМП4WebЛогин" id="55">
+							<DataPath>ргМП4WebЛогин</DataPath>
+							<ContextMenu name="ргМП4WebЛогинКонтекстноеМеню" id="56"/>
+							<ExtendedTooltip name="ргМП4WebЛогинРасширеннаяПодсказка" id="57"/>
+						</InputField>
+						<InputField name="ргМП4WebПароль" id="52">
+							<DataPath>ргМП4WebПароль</DataPath>
+							<ContextMenu name="ргМП4WebПарольКонтекстноеМеню" id="53"/>
+							<ExtendedTooltip name="ргМП4WebПарольРасширеннаяПодсказка" id="54"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<PictureField name="QRКод" id="47">
+			<DataPath>QRКод</DataPath>
+			<TitleLocation>None</TitleLocation>
+			<Width>50</Width>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<Height>15</Height>
+			<AutoMaxHeight>false</AutoMaxHeight>
+			<HorizontalStretch>false</HorizontalStretch>
+			<VerticalStretch>false</VerticalStretch>
+			<ContextMenu name="QRКодКонтекстноеМеню" id="48"/>
+			<ExtendedTooltip name="QRКодРасширеннаяПодсказка" id="49"/>
+		</PictureField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ргГенерацияQRКодаМП4</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ргМП4RabbitАдресСервера" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес сервера</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="QRКод" id="3">
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ИспользоватьДанныеДляПодключенияИзНастроек" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Использовать данные для подключения из настроек</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ргМП4KafkaАдресСервера" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес сервера</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ргМП4KafkaЛогин" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Логин</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ргМП4KafkaПароль" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пароль</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ргМП4KafkaПорт" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Порт</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ргМП4RabbitВиртуальныйХост" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Виртуальный хост</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>50</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ргМП4RabbitЛогин" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Логин</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ргМП4RabbitПароль" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пароль</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ргМП4RabbitПорт" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Порт</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ргМП4WebАдресСервера" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес публикации</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ргМП4СпособОбмена" id="14">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Способ обмена</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>50</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ргМП4WebПароль" id="15">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пароль</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ргМП4WebЛогин" id="16">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Логин</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ргМП4WebИмяHTTPМетода" id="17">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Имя HTTP метода</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="СгенерироватьQRКод" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сгенерировать QR-код</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сгенерировать QRКод</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СгенерироватьQRКод</Action>
+		</Command>
+		<Command name="Сохранить" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Write</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>Сохранить</Action>
+		</Command>
+	</Commands>
+</Form>

@@ -1,0 +1,697 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>DontBlock</WindowOpeningMode>
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<Group>Vertical</Group>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаКомандаЗагрузить" id="60">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.КомандаЗагрузить</CommandName>
+				<ButtonImportance>Main</ButtonImportance>
+				<ExtendedTooltip name="ФормаКомандаЗагрузитьРасширеннаяПодсказка" id="61"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаШапка" id="24">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа шапка</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа шапка</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ChildItemsWidth>Equal</ChildItemsWidth>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаШапкаРасширеннаяПодсказка" id="25"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаШапкаЛево" id="26">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа шапка лево</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа шапка лево</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаШапкаЛевоРасширеннаяПодсказка" id="27"/>
+					<ChildItems>
+						<InputField name="ДатаОплаты" id="1">
+							<DataPath>Объект.ДатаОплаты</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<MarkRequiredComplete>true</MarkRequiredComplete>
+							<AutoEditMode>true</AutoEditMode>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="ДатаОплатыКонтекстноеМеню" id="2"/>
+							<ExtendedTooltip name="ДатаОплатыРасширеннаяПодсказка" id="3"/>
+						</InputField>
+						<InputField name="ШаблонЗагрузки" id="10">
+							<DataPath>Объект.ШаблонЗагрузки</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Шаблон</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<Width>20</Width>
+							<ContextMenu name="ШаблонЗагрузкиКонтекстноеМеню" id="11"/>
+							<ExtendedTooltip name="ШаблонЗагрузкиРасширеннаяПодсказка" id="12"/>
+							<Events>
+								<Event name="OnChange">ШаблонЗагрузкиПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ИмяФайла" id="13">
+							<DataPath>Объект.ИмяФайла</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<Width>20</Width>
+							<ChoiceButton>true</ChoiceButton>
+							<OpenButton>true</OpenButton>
+							<ContextMenu name="ИмяФайлаКонтекстноеМеню" id="14"/>
+							<ExtendedTooltip name="ИмяФайлаРасширеннаяПодсказка" id="15"/>
+							<Events>
+								<Event name="StartChoice">ИмяФайлаНачалоВыбора</Event>
+								<Event name="Opening">ИмяФайлаОткрытие</Event>
+							</Events>
+						</InputField>
+						<InputField name="НомерВходящегоДокумента" id="64">
+							<DataPath>Объект.НомерВходящегоДокумента</DataPath>
+							<Width>20</Width>
+							<ContextMenu name="НомерВходящегоДокументаКонтекстноеМеню" id="65"/>
+							<ExtendedTooltip name="НомерВходящегоДокументаРасширеннаяПодсказка" id="66"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаШапкаПраво" id="28">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа шапка право</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа шапка право</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаШапкаПравоРасширеннаяПодсказка" id="29"/>
+					<ChildItems>
+						<InputField name="Организация" id="4">
+							<DataPath>Объект.Организация</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<Width>20</Width>
+							<ContextMenu name="ОрганизацияКонтекстноеМеню" id="5"/>
+							<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="6"/>
+						</InputField>
+						<InputField name="ТипДенежныхСредств" id="7">
+							<DataPath>Объект.ТипДенежныхСредств</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Форма оплаты</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<Width>20</Width>
+							<ContextMenu name="ТипДенежныхСредствКонтекстноеМеню" id="8"/>
+							<ExtendedTooltip name="ТипДенежныхСредствРасширеннаяПодсказка" id="9"/>
+						</InputField>
+						<InputField name="ПлатежныйАгент" id="54">
+							<DataPath>Объект.ПлатежныйАгент</DataPath>
+							<Width>20</Width>
+							<ContextMenu name="ПлатежныйАгентКонтекстноеМеню" id="55"/>
+							<ExtendedTooltip name="ПлатежныйАгентРасширеннаяПодсказка" id="56"/>
+						</InputField>
+						<UsualGroup name="ГруппаКомиссии" id="73">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа комиссии</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа комиссии</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаКомиссииРасширеннаяПодсказка" id="74"/>
+							<ChildItems>
+								<InputField name="СуммаКомиссии" id="75">
+									<DataPath>Объект.СуммаКомиссии</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Комиссия</v8:content>
+										</v8:item>
+									</Title>
+									<Width>14</Width>
+									<ContextMenu name="СуммаКомиссииКонтекстноеМеню" id="76"/>
+									<ExtendedTooltip name="СуммаКомиссииРасширеннаяПодсказка" id="77"/>
+									<Events>
+										<Event name="OnChange">СуммаКомиссииПриИзменении</Event>
+									</Events>
+								</InputField>
+								<InputField name="СуммаВыписки" id="78">
+									<DataPath>Объект.СуммаВыписки</DataPath>
+									<Width>14</Width>
+									<ContextMenu name="СуммаВыпискиКонтекстноеМеню" id="79"/>
+									<ExtendedTooltip name="СуммаВыпискиРасширеннаяПодсказка" id="80"/>
+									<Events>
+										<Event name="OnChange">СуммаВыпискиПриИзменении</Event>
+									</Events>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="ТаблицаОплат" id="33">
+			<Representation>List</Representation>
+			<RowSelectionMode>Cell</RowSelectionMode>
+			<Footer>true</Footer>
+			<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>ТаблицаОплат</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ТаблицаОплатКонтекстноеМеню" id="34"/>
+			<AutoCommandBar name="ТаблицаОплатКоманднаяПанель" id="35">
+				<ChildItems>
+					<Button name="ТаблицаОплатКомандаПрочитатьФайл" id="62">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.КомандаПрочитатьФайл</CommandName>
+						<ExtendedTooltip name="ТаблицаОплатКомандаПрочитатьФайлРасширеннаяПодсказка" id="63"/>
+					</Button>
+					<Button name="ТаблицаОплатКнопкаНайти" id="87">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.ТаблицаОплат.StandardCommand.Find</CommandName>
+						<ExtendedTooltip name="ТаблицаОплатКнопкаНайтиРасширеннаяПодсказка" id="88"/>
+					</Button>
+					<Button name="ТаблицаОплатКнопкаОтменитьПоиск" id="89">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Item.ТаблицаОплат.StandardCommand.CancelSearch</CommandName>
+						<ExtendedTooltip name="ТаблицаОплатКнопкаОтменитьПоискРасширеннаяПодсказка" id="90"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ТаблицаОплатРасширеннаяПодсказка" id="36"/>
+			<SearchStringAddition name="ТаблицаОплатСтрокаПоиска" id="37">
+				<AdditionSource>
+					<Item>ТаблицаОплат</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ТаблицаОплатСтрокаПоискаКонтекстноеМеню" id="38"/>
+				<ExtendedTooltip name="ТаблицаОплатСтрокаПоискаРасширеннаяПодсказка" id="39"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ТаблицаОплатСостояниеПросмотра" id="40">
+				<AdditionSource>
+					<Item>ТаблицаОплат</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ТаблицаОплатСостояниеПросмотраКонтекстноеМеню" id="41"/>
+				<ExtendedTooltip name="ТаблицаОплатСостояниеПросмотраРасширеннаяПодсказка" id="42"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ТаблицаОплатУправлениеПоиском" id="43">
+				<AdditionSource>
+					<Item>ТаблицаОплат</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ТаблицаОплатУправлениеПоискомКонтекстноеМеню" id="44"/>
+				<ExtendedTooltip name="ТаблицаОплатУправлениеПоискомРасширеннаяПодсказка" id="45"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="OnChange">ТаблицаОплатПриИзменении</Event>
+			</Events>
+			<ChildItems>
+				<InputField name="ТаблицаОплатГруппаЛицевыхСчетов" id="57">
+					<DataPath>ТаблицаОплат.ГруппаЛицевыхСчетов</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
+					<AutoEditMode>true</AutoEditMode>
+					<Width>20</Width>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<ContextMenu name="ТаблицаОплатГруппаЛицевыхСчетовКонтекстноеМеню" id="58"/>
+					<ExtendedTooltip name="ТаблицаОплатГруппаЛицевыхСчетовРасширеннаяПодсказка" id="59"/>
+				</InputField>
+				<InputField name="ТаблицаОплатЛицевойСчет" id="46">
+					<DataPath>ТаблицаОплат.ЛицевойСчет</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<FooterDataPath>мИтогКоличествоСтрок</FooterDataPath>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
+					<AutoEditMode>true</AutoEditMode>
+					<Width>20</Width>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<ChoiceParameterLinks>
+						<xr:Link>
+							<xr:Name>Отбор.Организация</xr:Name>
+							<xr:DataPath xsi:type="xs:string">Объект.Организация</xr:DataPath>
+							<xr:ValueChange>DontChange</xr:ValueChange>
+						</xr:Link>
+					</ChoiceParameterLinks>
+					<ContextMenu name="ТаблицаОплатЛицевойСчетКонтекстноеМеню" id="47"/>
+					<ExtendedTooltip name="ТаблицаОплатЛицевойСчетРасширеннаяПодсказка" id="48"/>
+					<Events>
+						<Event name="OnChange">ТаблицаОплатЛицевойСчетПриИзменении</Event>
+						<Event name="StartChoice">ТаблицаОплатЛицевойСчетНачалоВыбора</Event>
+					</Events>
+				</InputField>
+				<InputField name="ТаблицаОплатЛицевойСчетНомер" id="81">
+					<DataPath>ТаблицаОплат.ЛицевойСчет.Номер</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<AutoEditMode>true</AutoEditMode>
+					<Width>15</Width>
+					<ContextMenu name="ТаблицаОплатЛицевойСчетНомерКонтекстноеМеню" id="82"/>
+					<ExtendedTooltip name="ТаблицаОплатЛицевойСчетНомерРасширеннаяПодсказка" id="83"/>
+				</InputField>
+				<InputField name="ТаблицаОплатДатаОплаты" id="84">
+					<DataPath>ТаблицаОплат.ДатаОплаты</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
+					<AutoEditMode>true</AutoEditMode>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<ContextMenu name="ТаблицаОплатДатаОплатыКонтекстноеМеню" id="85"/>
+					<ExtendedTooltip name="ТаблицаОплатДатаОплатыРасширеннаяПодсказка" id="86"/>
+				</InputField>
+				<InputField name="ТаблицаОплатСуммаПлатежа" id="49">
+					<DataPath>ТаблицаОплат.СуммаПлатежа</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<FooterDataPath>мИтогСуммаПлатежа</FooterDataPath>
+					<MarkRequiredComplete>true</MarkRequiredComplete>
+					<AutoEditMode>true</AutoEditMode>
+					<Width>12</Width>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<ContextMenu name="ТаблицаОплатСуммаПлатежаКонтекстноеМеню" id="50"/>
+					<ExtendedTooltip name="ТаблицаОплатСуммаПлатежаРасширеннаяПодсказка" id="51"/>
+					<Events>
+						<Event name="OnChange">ТаблицаОплатСуммаПлатежаПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="ТаблицаОплатСуммаКомиссии" id="67">
+					<DataPath>ТаблицаОплат.СуммаКомиссии</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<FooterDataPath>мИтогСуммаКомиссии</FooterDataPath>
+					<AutoEditMode>true</AutoEditMode>
+					<Width>12</Width>
+					<ContextMenu name="ТаблицаОплатСуммаКомиссииКонтекстноеМеню" id="68"/>
+					<ExtendedTooltip name="ТаблицаОплатСуммаКомиссииРасширеннаяПодсказка" id="69"/>
+					<Events>
+						<Event name="OnChange">ТаблицаОплатСуммаКомиссииПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="ТаблицаОплатСуммаВыписки" id="70">
+					<DataPath>ТаблицаОплат.СуммаВыписки</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<FooterDataPath>мИтогСуммаВыписки</FooterDataPath>
+					<AutoEditMode>true</AutoEditMode>
+					<Width>12</Width>
+					<ContextMenu name="ТаблицаОплатСуммаВыпискиКонтекстноеМеню" id="71"/>
+					<ExtendedTooltip name="ТаблицаОплатСуммаВыпискиРасширеннаяПодсказка" id="72"/>
+					<Events>
+						<Event name="OnChange">ТаблицаОплатСуммаВыпискиПриИзменении</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ргЗагрузкаОплатПоЛицевымСчетам</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Save>
+				<Field>Объект.Организация</Field>
+				<Field>Объект.ТипДенежныхСредств</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ТаблицаОплат" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Таблица оплат</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ЛицевойСчет" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Лицевой счет</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ргЛицевыеСчета</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СуммаПлатежа" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма платежа</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ГруппаЛицевыхСчетов" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа л/с</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ргГруппыЛицевыхСчетов</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СуммаКомиссии" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма комиссии</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="СуммаВыписки" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма выписки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ДатаОплаты" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата оплаты</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="СписокКолонок" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список колонок</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueListType</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="мТипФайла" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Тип файла</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.ргТипыДокументов</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="мПерваяСтрока" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>М первая строка</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="мРазделитель" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Разделитель</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>10</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="мИтогСуммаПлатежа" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>М итог сумма платежа</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>15</v8:Digits>
+					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="мИтогСуммаКомиссии" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>М итог сумма комиссии</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>15</v8:Digits>
+					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="мИтогСуммаВыписки" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>М итог сумма выписки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>15</v8:Digits>
+					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="мУдалятьЛидирующиеНули" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удалять лидирующие нули</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="мПоследняяСтрока" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Последняя строка</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="мСуммаКомиссииВШапке" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма комиссии в шапке</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="мДатаОплатыВРеестре" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата оплаты в реестре</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="мНеопознанныеЛС" id="14">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Неопознанные ЛС</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ргЛицевыеСчета</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="мГруппаНеопознанныеЛС" id="15">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа неопознанные ЛС</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ргГруппыЛицевыхСчетов</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="мЗакрыватьПослеЗагрузки" id="16">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Закрывать после загрузки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="мИтогКоличествоСтрок" id="17">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Итог количество строк</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="КомандаПрочитатьФайл" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Прочитать файл</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Команда прочитать файл</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КомандаПрочитатьФайлНажатие</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="КомандаЗагрузить" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Команда загрузить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КомандаЗагрузитьНажатие</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

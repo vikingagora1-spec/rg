@@ -1,0 +1,999 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Дата</dataPath>
+			<field>Дата</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаЗаключения</dataPath>
+			<field>ДатаЗаключения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДоговорКонтрагента</dataPath>
+			<field>ДоговорКонтрагента</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Договор</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+					<dcscor:value xsi:type="xs:decimal">30</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Заключен</dataPath>
+			<field>Заключен</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ИНН</dataPath>
+			<field>ИНН</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Контрагент</dataPath>
+			<field>Контрагент</field>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+					<dcscor:value xsi:type="xs:decimal">30</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НаименованиеПолное</dataPath>
+			<field>НаименованиеПолное</field>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+					<dcscor:value xsi:type="xs:decimal">30</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НомерДоговора</dataPath>
+			<field>НомерДоговора</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Номер</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+					<dcscor:value xsi:type="xs:decimal">20</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОстановитьВывозМусора</dataPath>
+			<field>ОстановитьВывозМусора</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Остановлен вывоз</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СреднегодовойЛимит</dataPath>
+			<field>СреднегодовойЛимит</field>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧДЦ=3</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СрокДействия</dataPath>
+			<field>СрокДействия</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ТипДоговора</dataPath>
+			<field>ТипДоговора</field>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+					<dcscor:value xsi:type="xs:decimal">20</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФактЛимит</dataPath>
+			<field>ФактЛимит</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Факт / Лимит</v8:content>
+				</v8:item>
+			</title>
+			<attributeUseRestriction>
+				<field>true</field>
+				<condition>true</condition>
+				<group>true</group>
+				<order>true</order>
+			</attributeUseRestriction>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Телефон</dataPath>
+			<field>Телефон</field>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+					<dcscor:value xsi:type="xs:decimal">20</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФактическийАдрес</dataPath>
+			<field>ФактическийАдрес</field>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+					<dcscor:value xsi:type="xs:decimal">30</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЮридическийАдрес</dataPath>
+			<field>ЮридическийАдрес</field>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+					<dcscor:value xsi:type="xs:decimal">30</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Аренда</dataPath>
+			<field>Аренда</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидОперацииСТарой</dataPath>
+			<field>ВидОперацииСТарой</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ГрафикВывоза</dataPath>
+			<field>ГрафикВывоза</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+					<dcscor:value xsi:type="xs:decimal">20</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Количество</dataPath>
+			<field>Количество</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧДЦ=2</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КоличествоУстановленно</dataPath>
+			<field>КоличествоУстановленно</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кол-во на площадке</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧДЦ=2</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбъемТары</dataPath>
+			<field>ОбъемТары</field>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧДЦ=3</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Площадка</dataPath>
+			<field>Площадка</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+					<dcscor:value xsi:type="xs:decimal">30</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>EMail</dataPath>
+			<field>EMail</field>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+					<dcscor:value xsi:type="xs:decimal">20</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СуммаДоговора</dataPath>
+			<field>СуммаДоговора</field>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧДЦ=2</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидРабот</dataPath>
+			<field>ВидРабот</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+					<dcscor:value xsi:type="xs:decimal">30</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Примечание</dataPath>
+			<field>Примечание</field>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+					<dcscor:value xsi:type="xs:decimal">30</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ТипАвтомашины</dataPath>
+			<field>ТипАвтомашины</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+					<dcscor:value xsi:type="xs:decimal">20</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Организация</dataPath>
+			<field>Организация</field>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+					<dcscor:value xsi:type="xs:decimal">30</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КонецГрафика</dataPath>
+			<field>КонецГрафика</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Конец графика</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ДФ=dd.MM.yyyy</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НачалоГрафика</dataPath>
+			<field>НачалоГрафика</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Начало графика</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ДФ=dd.MM.yyyy</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СпособНакопления</dataPath>
+			<field>СпособНакопления</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Номенклатура</dataPath>
+			<field>Номенклатура</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	ргУсловияОбслуживанияДоговоров.Период КАК Период,
+	ргУсловияОбслуживанияДоговоров.Регистратор КАК Регистратор,
+	ргУсловияОбслуживанияДоговоров.НомерСтроки КАК НомерСтроки,
+	ргУсловияОбслуживанияДоговоров.Активность КАК Активность,
+	ргУсловияОбслуживанияДоговоров.ТипАвтомашины КАК ТипАвтомашины,
+	ргУсловияОбслуживанияДоговоров.Контрагент КАК Контрагент,
+	ргУсловияОбслуживанияДоговоров.ДоговорКонтрагента КАК ДоговорКонтрагента,
+	ргУсловияОбслуживанияДоговоров.ВидРабот КАК ВидРабот,
+	ргУсловияОбслуживанияДоговоров.Площадка КАК Площадка,
+	ргУсловияОбслуживанияДоговоров.ВидОперацииСТарой КАК ВидОперацииСТарой,
+	ргУсловияОбслуживанияДоговоров.ЗаявкаНаВывозМусора КАК ЗаявкаНаВывозМусора,
+	ргУсловияОбслуживанияДоговоров.НомерРейса КАК НомерРейса,
+	ргУсловияОбслуживанияДоговоров.Количество КАК Количество,
+	ргУсловияОбслуживанияДоговоров.ОбъемТары КАК ОбъемТары,
+	ргУсловияОбслуживанияДоговоров.Сумма КАК Сумма,
+	ргУсловияОбслуживанияДоговоров.ВремяУстановки КАК ВремяУстановки,
+	ргУсловияОбслуживанияДоговоров.ОтражатьВБухгалтерскомУчете КАК ОтражатьВБухгалтерскомУчете,
+	ргУсловияОбслуживанияДоговоров.Примечание КАК Примечание,
+	ргУсловияОбслуживанияДоговоров.Цена КАК Цена,
+	ргУсловияОбслуживанияДоговоров.ГрафикВывоза КАК ГрафикВывоза,
+	ргУсловияОбслуживанияДоговоров.ИдентификаторВерсии КАК ИдентификаторВерсии,
+	ргУсловияОбслуживанияДоговоров.СпособНакопления КАК СпособНакопления,
+	ргУсловияОбслуживанияДоговоров.Полигон КАК Полигон,
+	ргУсловияОбслуживанияДоговоров.ПервоначальныеДанные КАК ПервоначальныеДанные,
+	ргУсловияОбслуживанияДоговоров.ОстановкаВывоза КАК ОстановкаВывоза,
+	ргУсловияОбслуживанияДоговоров.КоличествоУстановленно КАК КоличествоУстановленно
+ПОМЕСТИТЬ ВременнаяТаблица
+ИЗ
+	РегистрСведений.ргУсловияОбслуживанияДоговоров КАК ргУсловияОбслуживанияДоговоров
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ВременнаяТаблица.Период КАК Период,
+	ВременнаяТаблица.ОстановкаВывоза КАК ОстановкаВывоза,
+	ВременнаяТаблица.ВидОперацииСТарой КАК ВидОперацииСТарой,
+	ВременнаяТаблица.Регистратор КАК Регистратор,
+	ВременнаяТаблица.НомерСтроки КАК НомерСтроки,
+	ВременнаяТаблица.Активность КАК Активность,
+	ВременнаяТаблица.ТипАвтомашины КАК ТипАвтомашины,
+	ВременнаяТаблица.Контрагент КАК Контрагент,
+	ВременнаяТаблица.ДоговорКонтрагента КАК ДоговорКонтрагента,
+	ВременнаяТаблица.ВидРабот КАК ВидРабот,
+	ВременнаяТаблица.Площадка КАК Площадка,
+	ВременнаяТаблица.НомерРейса КАК НомерРейса,
+	ВременнаяТаблица.Количество КАК Количество,
+	ВременнаяТаблица.ОбъемТары КАК ОбъемТары,
+	ВременнаяТаблица.Сумма КАК Сумма,
+	ВременнаяТаблица.Цена КАК Цена,
+	ВременнаяТаблица.ГрафикВывоза КАК ГрафикВывоза,
+	ВременнаяТаблица.Примечание КАК Примечание,
+	МИНИМУМ(ЕСТЬNULL(ВременнаяТаблица1.Период, ДАТАВРЕМЯ(3999, 1, 1))) КАК КонецДействия,
+	МИНИМУМ(ВременнаяТаблица1.Регистратор) КАК ДокументКонец,
+	ВременнаяТаблица.КоличествоУстановленно КАК КоличествоУстановленно,
+	ВременнаяТаблица.СпособНакопления КАК СпособНакопления
+ПОМЕСТИТЬ РегистрСПериодомДействия
+ИЗ
+	ВременнаяТаблица КАК ВременнаяТаблица
+		ЛЕВОЕ СОЕДИНЕНИЕ ВременнаяТаблица КАК ВременнаяТаблица1
+		ПО ВременнаяТаблица.ВидРабот = ВременнаяТаблица1.ВидРабот
+			И ВременнаяТаблица.Площадка = ВременнаяТаблица1.Площадка
+			И ВременнаяТаблица.ТипАвтомашины = ВременнаяТаблица1.ТипАвтомашины
+			И ВременнаяТаблица.НомерРейса = ВременнаяТаблица1.НомерРейса
+			И ВременнаяТаблица.Регистратор &lt;&gt; ВременнаяТаблица1.Регистратор
+			И ВременнаяТаблица.Период &lt;= ВременнаяТаблица1.Период
+			И ВременнаяТаблица.Контрагент = ВременнаяТаблица1.Контрагент
+			И ВременнаяТаблица.ДоговорКонтрагента = ВременнаяТаблица1.ДоговорКонтрагента
+
+СГРУППИРОВАТЬ ПО
+	ВременнаяТаблица.Период,
+	ВременнаяТаблица.Регистратор,
+	ВременнаяТаблица.НомерСтроки,
+	ВременнаяТаблица.Активность,
+	ВременнаяТаблица.ТипАвтомашины,
+	ВременнаяТаблица.Контрагент,
+	ВременнаяТаблица.ДоговорКонтрагента,
+	ВременнаяТаблица.ВидРабот,
+	ВременнаяТаблица.Площадка,
+	ВременнаяТаблица.НомерРейса,
+	ВременнаяТаблица.Количество,
+	ВременнаяТаблица.ОбъемТары,
+	ВременнаяТаблица.Сумма,
+	ВременнаяТаблица.Цена,
+	ВременнаяТаблица.ГрафикВывоза,
+	ВременнаяТаблица.ОстановкаВывоза,
+	ВременнаяТаблица.ВидОперацииСТарой,
+	ВременнаяТаблица.Примечание,
+	ВременнаяТаблица.КоличествоУстановленно,
+	ВременнаяТаблица.СпособНакопления
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	РегистрСПериодомДействия.ВидРабот КАК ВидРабот,
+	ргДатыГрафиковВывоза.ГрафикВывоза КАК ГрафикВывоза,
+	РегистрСПериодомДействия.ОбъемТары КАК ОбъемТары,
+	РегистрСПериодомДействия.Площадка КАК Площадка,
+	ВЫБОР
+		КОГДА РегистрСПериодомДействия.ГрафикВывоза.КоличествоВГрафике
+			ТОГДА ргДатыГрафиковВывоза.Количество
+		ИНАЧЕ РегистрСПериодомДействия.Количество
+	КОНЕЦ КАК Количество,
+	РегистрСПериодомДействия.Контрагент КАК Контрагент,
+	РегистрСПериодомДействия.ТипАвтомашины КАК ТипАвтомашины,
+	РегистрСПериодомДействия.ДоговорКонтрагента КАК ДоговорКонтрагента,
+	РегистрСПериодомДействия.ВидОперацииСТарой КАК ВидОперацииСТарой,
+	РегистрСПериодомДействия.Примечание КАК Примечание,
+	РегистрСПериодомДействия.Сумма КАК Сумма,
+	РегистрСПериодомДействия.Цена КАК Цена,
+	РегистрСПериодомДействия.КоличествоУстановленно КАК КоличествоУстановленно,
+	РегистрСПериодомДействия.СпособНакопления КАК СпособНакопления
+ПОМЕСТИТЬ ГрафикВывозаРО
+ИЗ
+	РегистрСПериодомДействия КАК РегистрСПериодомДействия
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.ргДатыГрафиковВывоза КАК ргДатыГрафиковВывоза
+		ПО РегистрСПериодомДействия.ГрафикВывоза = ргДатыГрафиковВывоза.ГрафикВывоза
+			И (ргДатыГрафиковВывоза.ДатаВывоза &gt;= РегистрСПериодомДействия.Период 
+				И ргДатыГрафиковВывоза.ДатаВывоза &lt; РегистрСПериодомДействия.КонецДействия)
+ГДЕ
+	НЕ РегистрСПериодомДействия.ОстановкаВывоза
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ргКонструкторГрафиковВывозаТаблицаПериодов.Ссылка КАК ГрафикВывоза,
+	МИНИМУМ(ргКонструкторГрафиковВывозаТаблицаПериодов.НачалоПериода) КАК НачалоГрафика,
+	МАКСИМУМ(ргКонструкторГрафиковВывозаТаблицаПериодов.КонецПериода) КАК КонецГрафика
+ПОМЕСТИТЬ ТаблицаГрафиков
+ИЗ
+	Справочник.ргКонструкторГрафиковВывоза.ТаблицаПериодов КАК ргКонструкторГрафиковВывозаТаблицаПериодов
+
+СГРУППИРОВАТЬ ПО
+	ргКонструкторГрафиковВывозаТаблицаПериодов.Ссылка
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ДоговорыКонтрагентовТаблицаПлощадок.Аренда КАК Аренда,
+	ДоговорыКонтрагентовТаблицаПлощадок.ТипАвтомашины КАК ТипАвтомашины,
+	ДоговорыКонтрагентовТаблицаПлощадок.ВидРабот КАК ВидРабот,
+	ДоговорыКонтрагентовТаблицаПлощадок.Площадка КАК Площадка,
+	ДоговорыКонтрагентовТаблицаПлощадок.ГрафикВывоза КАК ГрафикВывоза,
+	ЕСТЬNULL(ТаблицаГрафиков.НачалоГрафика, ДАТАВРЕМЯ(1, 1, 1)) КАК НачалоГрафика,
+	ЕСТЬNULL(ТаблицаГрафиков.КонецГрафика, ДАТАВРЕМЯ(1, 1, 1)) КАК КонецГрафика,
+	ДоговорыКонтрагентовТаблицаПлощадок.ВидОперацииСТарой КАК ВидОперацииСТарой,
+	ДоговорыКонтрагентовТаблицаПлощадок.Примечание КАК Примечание,
+	ДоговорыКонтрагентовТаблицаПлощадок.КоличествоУстановленно КАК КоличествоУстановленно,
+	ДоговорыКонтрагентовТаблицаПлощадок.Количество КАК Количество,
+	ДоговорыКонтрагентовТаблицаПлощадок.ОбъемТары КАК ОбъемТары,
+	ДоговорыКонтрагентовТаблицаПлощадок.СпособНакопления КАК СпособНакопления,
+	ДоговорыКонтрагентовТаблицаПлощадок.Ссылка.Владелец КАК Контрагент,
+	ДоговорыКонтрагентовТаблицаПлощадок.Ссылка КАК ДоговорКонтрагента
+ПОМЕСТИТЬ ВТ_ТаблицаПлощадок
+ИЗ
+	Справочник.ДоговорыКонтрагентов.ргТаблицаПлощадок КАК ДоговорыКонтрагентовТаблицаПлощадок
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ргОстановкиВывозаМусора.СрезПоследних(&amp;ДатаКон, Площадка &lt;&gt; ЗНАЧЕНИЕ(Справочник.ргПлощадки.ПустаяСсылка)) КАК ОстановкиВывозаМусораПоПлощадкам
+		ПО ДоговорыКонтрагентовТаблицаПлощадок.Ссылка.Владелец = ОстановкиВывозаМусораПоПлощадкам.Контрагент
+			И ДоговорыКонтрагентовТаблицаПлощадок.Ссылка = ОстановкиВывозаМусораПоПлощадкам.ДоговорКонтрагента
+			И ДоговорыКонтрагентовТаблицаПлощадок.Площадка = ОстановкиВывозаМусораПоПлощадкам.Площадка
+		ЛЕВОЕ СОЕДИНЕНИЕ ТаблицаГрафиков КАК ТаблицаГрафиков
+		ПО ДоговорыКонтрагентовТаблицаПлощадок.ГрафикВывоза = ТаблицаГрафиков.ГрафикВывоза
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ЛОЖЬ,
+	ГрафикВывозаРО.ТипАвтомашины,
+	ГрафикВывозаРО.ВидРабот,
+	ГрафикВывозаРО.Площадка,
+	ГрафикВывозаРО.ГрафикВывоза,
+	ЕСТЬNULL(ТаблицаГрафиков.НачалоГрафика, ДАТАВРЕМЯ(1, 1, 1)),
+	ЕСТЬNULL(ТаблицаГрафиков.КонецГрафика, ДАТАВРЕМЯ(1, 1, 1)),
+	ГрафикВывозаРО.ВидОперацииСТарой,
+	ГрафикВывозаРО.Примечание,
+	ГрафикВывозаРО.КоличествоУстановленно,
+	ГрафикВывозаРО.Количество,
+	ГрафикВывозаРО.ОбъемТары,
+	ГрафикВывозаРО.СпособНакопления,
+	ГрафикВывозаРО.Контрагент,
+	ГрафикВывозаРО.ДоговорКонтрагента
+ИЗ
+	ГрафикВывозаРО КАК ГрафикВывозаРО
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ргОстановкиВывозаМусора.СрезПоследних(&amp;ДатаКон, Площадка &lt;&gt; ЗНАЧЕНИЕ(Справочник.ргПлощадки.ПустаяСсылка)) КАК ОстановкиВывозаМусораПоПлощадкам
+		ПО ГрафикВывозаРО.Площадка = ОстановкиВывозаМусораПоПлощадкам.Площадка
+		ЛЕВОЕ СОЕДИНЕНИЕ ТаблицаГрафиков КАК ТаблицаГрафиков
+		ПО ГрафикВывозаРО.ГрафикВывоза = ТаблицаГрафиков.ГрафикВывоза
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	Контрагенты.Ссылка КАК Контрагент,
+	Контрагенты.НаименованиеПолное КАК НаименованиеПолное,
+	Контрагенты.ИНН КАК ИНН,
+	ДоговорыКонтрагентов.Ссылка КАК ДоговорКонтрагента,
+	ДоговорыКонтрагентов.Организация КАК Организация,
+	ДоговорыКонтрагентов.ргЗаключен КАК Заключен,
+	ДоговорыКонтрагентов.НомерДоговора КАК НомерДоговора,
+	ДоговорыКонтрагентов.ргДатаЗаключения КАК ДатаЗаключения,
+	ДоговорыКонтрагентов.ДатаДоговора КАК Дата,
+	ДоговорыКонтрагентов.ргСрокДействия КАК СрокДействия,
+	ДоговорыКонтрагентов.ргСпособНакопленияМусора КАК ФактЛимит,
+	ДоговорыКонтрагентов.ргТипДоговора КАК ТипДоговора,
+	ДоговорыКонтрагентов.ргСреднегодовойЛимит КАК СреднегодовойЛимит,
+	ДоговорыКонтрагентов.ргСуммаДоговора КАК СуммаДоговора,
+	ТаблицаЮрАдрес.Представление КАК ЮридическийАдрес,
+	ТаблицаФактАдрес.Представление КАК ФактическийАдрес,
+	ТаблицаТелефон.Представление КАК Телефон,
+	ДоговорыКонтрагентовТаблицаПлощадок.Аренда КАК Аренда,
+	ДоговорыКонтрагентовТаблицаПлощадок.ТипАвтомашины КАК ТипАвтомашины,
+	ДоговорыКонтрагентовТаблицаПлощадок.ВидРабот КАК ВидРабот,
+	ДоговорыКонтрагентовТаблицаПлощадок.Площадка КАК Площадка,
+	ДоговорыКонтрагентовТаблицаПлощадок.ГрафикВывоза КАК ГрафикВывоза,
+	ЕСТЬNULL(ТаблицаГрафиков.НачалоГрафика, ДАТАВРЕМЯ(1, 1, 1)) КАК НачалоГрафика,
+	ЕСТЬNULL(ТаблицаГрафиков.КонецГрафика, ДАТАВРЕМЯ(1, 1, 1)) КАК КонецГрафика,
+	ДоговорыКонтрагентовТаблицаПлощадок.ВидОперацииСТарой КАК ВидОперацииСТарой,
+	ДоговорыКонтрагентовТаблицаПлощадок.Примечание КАК Примечание,
+	ДоговорыКонтрагентовТаблицаПлощадок.КоличествоУстановленно КАК КоличествоУстановленно,
+	ДоговорыКонтрагентовТаблицаПлощадок.Количество КАК Количество,
+	ДоговорыКонтрагентовТаблицаПлощадок.ОбъемТары КАК ОбъемТары,
+	ВЫБОР
+		КОГДА ЕСТЬNULL(ОстановкиВывозаМусораПоДоговорам.ОстановитьВывозМусора, ЛОЖЬ)
+				ИЛИ ЕСТЬNULL(ОстановкиВывозаМусораПоПлощадкам.ОстановитьВывозМусора, ЛОЖЬ)
+			ТОГДА ИСТИНА
+		ИНАЧЕ ЛОЖЬ
+	КОНЕЦ КАК ОстановитьВывозМусора,
+	ТаблицаАдресЭлПочты.Представление КАК EMail,
+	ДоговорыКонтрагентовТаблицаПлощадок.СпособНакопления КАК СпособНакопления
+ИЗ
+	Справочник.Контрагенты КАК Контрагенты
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.Контрагенты.КонтактнаяИнформация КАК ТаблицаФактАдрес
+		ПО Контрагенты.Ссылка = ТаблицаФактАдрес.Ссылка
+			И (ТаблицаФактАдрес.Тип = ЗНАЧЕНИЕ(Перечисление.ТипыКонтактнойИнформации.Адрес))
+			И (ТаблицаФактАдрес.Вид = ЗНАЧЕНИЕ(Справочник.ВидыКонтактнойИнформации.ФактАдресКонтрагента))
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.Контрагенты.КонтактнаяИнформация КАК ТаблицаЮрАдрес
+		ПО Контрагенты.Ссылка = ТаблицаЮрАдрес.Ссылка
+			И (ТаблицаЮрАдрес.Тип = ЗНАЧЕНИЕ(Перечисление.ТипыКонтактнойИнформации.Адрес))
+			И (ТаблицаЮрАдрес.Вид = ЗНАЧЕНИЕ(Справочник.ВидыКонтактнойИнформации.ЮрАдресКонтрагента))
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.Контрагенты.КонтактнаяИнформация КАК ТаблицаТелефон
+		ПО Контрагенты.Ссылка = ТаблицаТелефон.Ссылка
+			И (ТаблицаТелефон.Тип = ЗНАЧЕНИЕ(Перечисление.ТипыКонтактнойИнформации.Телефон))
+			И (ТаблицаТелефон.Вид = ЗНАЧЕНИЕ(Справочник.ВидыКонтактнойИнформации.ТелефонКонтрагента))
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.Контрагенты.КонтактнаяИнформация КАК ТаблицаАдресЭлПочты
+		ПО Контрагенты.Ссылка = ТаблицаАдресЭлПочты.Ссылка
+			И (ТаблицаАдресЭлПочты.Тип = ЗНАЧЕНИЕ(Перечисление.ТипыКонтактнойИнформации.АдресЭлектроннойПочты))
+			И (ТаблицаАдресЭлПочты.Вид = ЗНАЧЕНИЕ(Справочник.ВидыКонтактнойИнформации.EmailКонтрагента))
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.ДоговорыКонтрагентов КАК ДоговорыКонтрагентов
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ргОстановкиВывозаМусора.СрезПоследних(&amp;ДатаКон, Площадка = ЗНАЧЕНИЕ(Справочник.ргПлощадки.ПустаяСсылка)) КАК ОстановкиВывозаМусораПоДоговорам
+			ПО ДоговорыКонтрагентов.Владелец = ОстановкиВывозаМусораПоДоговорам.Контрагент
+				И ДоговорыКонтрагентов.Ссылка = ОстановкиВывозаМусораПоДоговорам.ДоговорКонтрагента
+			ЛЕВОЕ СОЕДИНЕНИЕ ВТ_ТаблицаПлощадок КАК ДоговорыКонтрагентовТаблицаПлощадок
+				ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ргОстановкиВывозаМусора.СрезПоследних(&amp;ДатаКон, Площадка &lt;&gt; ЗНАЧЕНИЕ(Справочник.ргПлощадки.ПустаяСсылка)) КАК ОстановкиВывозаМусораПоПлощадкам
+				ПО ДоговорыКонтрагентовТаблицаПлощадок.Контрагент = ОстановкиВывозаМусораПоПлощадкам.Контрагент
+					И ДоговорыКонтрагентовТаблицаПлощадок.ДоговорКонтрагента = ОстановкиВывозаМусораПоПлощадкам.ДоговорКонтрагента
+					И ДоговорыКонтрагентовТаблицаПлощадок.Площадка = ОстановкиВывозаМусораПоПлощадкам.Площадка
+				ЛЕВОЕ СОЕДИНЕНИЕ ТаблицаГрафиков КАК ТаблицаГрафиков
+				ПО ДоговорыКонтрагентовТаблицаПлощадок.ГрафикВывоза = ТаблицаГрафиков.ГрафикВывоза
+			ПО ДоговорыКонтрагентов.Ссылка = ДоговорыКонтрагентовТаблицаПлощадок.ДоговорКонтрагента
+		ПО Контрагенты.Ссылка = ДоговорыКонтрагентов.Владелец
+ГДЕ
+	ДоговорыКонтрагентов.ДатаДоговора &lt;= &amp;ДатаКон
+	И ДоговорыКонтрагентов.ргСрокДействия &gt;= &amp;ДатаНач</query>
+	</dataSet>
+	<totalField>
+		<dataPath>СреднегодовойЛимит</dataPath>
+		<expression>Сумма(СреднегодовойЛимит)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>КоличествоУстановленно</dataPath>
+		<expression>Максимум(КоличествоУстановленно)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>Количество</dataPath>
+		<expression>Сумма(Количество)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ОбъемТары</dataPath>
+		<expression>Сумма(ОбъемТары)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>СуммаДоговора</dataPath>
+		<expression>Сумма(СуммаДоговора)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>СреднегодовойЛимит</dataPath>
+		<expression>Сумма(ВычислитьВыражениеСГруппировкойМассив("Максимум(СреднегодовойЛимит)", "ДоговорКонтрагента"))</expression>
+		<group>Контрагент</group>
+		<group>Организация</group>
+		<group>ОбщийИтог</group>
+	</totalField>
+	<totalField>
+		<dataPath>КоличествоУстановленно</dataPath>
+		<expression>Сумма(ВычислитьВыражениеСГруппировкойМассив("Максимум(КоличествоУстановленно)", "Площадка,ДоговорКонтрагента"))</expression>
+		<group>Контрагент</group>
+		<group>Организация</group>
+		<group>ОбщийИтог</group>
+	</totalField>
+	<totalField>
+		<dataPath>Количество</dataPath>
+		<expression>Сумма(ВычислитьВыражениеСГруппировкойМассив("Максимум(Количество)", "Площадка,ДоговорКонтрагента"))</expression>
+		<group>Контрагент</group>
+		<group>Организация</group>
+		<group>ОбщийИтог</group>
+	</totalField>
+	<totalField>
+		<dataPath>ОбъемТары</dataPath>
+		<expression>Сумма(ВычислитьВыражениеСГруппировкойМассив("Максимум(ОбъемТары)", "ДоговорКонтрагента"))</expression>
+		<group>Контрагент</group>
+		<group>Организация</group>
+		<group>ОбщийИтог</group>
+	</totalField>
+	<totalField>
+		<dataPath>СуммаДоговора</dataPath>
+		<expression>Сумма(ВычислитьВыражениеСГруппировкойМассив("Максимум(СуммаДоговора)", "ДоговорКонтрагента"))</expression>
+		<group>Контрагент</group>
+		<group>Организация</group>
+		<group>ОбщийИтог</group>
+	</totalField>
+	<totalField>
+		<dataPath>КоличествоУстановленно</dataPath>
+		<expression>Сумма(ВычислитьВыражениеСГруппировкойМассив("Максимум(КоличествоУстановленно)", "Площадка"))</expression>
+		<group>ДоговорКонтрагента</group>
+	</totalField>
+	<totalField>
+		<dataPath>Количество</dataPath>
+		<expression>Сумма(ВычислитьВыражениеСГруппировкойМассив("Максимум(Количество)", "Площадка"))</expression>
+		<group>ДоговорКонтрагента</group>
+	</totalField>
+	<totalField>
+		<dataPath>ОбъемТары</dataPath>
+		<expression>Сумма(ВычислитьВыражениеСГруппировкойМассив("Максимум(ОбъемТары)", "Площадка"))</expression>
+		<group>ДоговорКонтрагента</group>
+	</totalField>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>&amp;СтПериод.ДатаОкончания</expression>
+		<availableAsField>false</availableAsField>
+	</parameter>
+	<parameter>
+		<name>ДатаНач</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Дата начала</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>Date</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>&amp;СтПериод.ДатаНачала</expression>
+		<availableAsField>false</availableAsField>
+	</parameter>
+	<parameter>
+		<name>ДатаКон</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Дата окончания</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>&amp;СтПериод.ДатаОкончания</expression>
+		<availableAsField>false</availableAsField>
+	</parameter>
+	<parameter>
+		<name>СтПериод</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>v8:StandardPeriod</v8:Type>
+		</valueType>
+		<value xsi:type="v8:StandardPeriod">
+			<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+			<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+			<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+		</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Реестр договоров (с площадками)</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:field>Аренда</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ТипАвтомашины</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВидРабот</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Площадка</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ГрафикВывоза</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>НачалоГрафика</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>КонецГрафика</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВидОперацииСТарой</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>КоличествоУстановленно</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Количество</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОбъемТары</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:field>СреднегодовойЛимит</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:field>СуммаДоговора</dcsset:field>
+				</dcsset:item>
+				<dcsset:viewMode>Normal</dcsset:viewMode>
+				<dcsset:userSettingID>77f8dd04-0393-411f-a79f-3639496c344b</dcsset:userSettingID>
+			</dcsset:selection>
+			<dcsset:filter>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Организация</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>1cf5bb8f-c110-4068-81b7-0042c437cdb7</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ТипДоговора</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>7dbef73a-b72e-4ba9-a86e-99cb9dfd5adb</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Контрагент</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>0b8808f3-0e75-4359-b1d6-bc4399d68689</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Площадка</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>c7eb08e7-7527-4f23-b838-f5528a9cbd4d</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:viewMode>Normal</dcsset:viewMode>
+				<dcsset:userSettingID>04b77cbd-8138-41c6-abe3-cf7fbc89548c</dcsset:userSettingID>
+			</dcsset:filter>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ДатаНач</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:viewMode>Inaccessible</dcsset:viewMode>
+					<dcsset:userSettingID>315e750c-eabb-4281-a8a3-5b4805e92e71</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>СтПериод</dcscor:parameter>
+					<dcscor:value xsi:type="v8:StandardPeriod">
+						<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+						<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+						<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+					</dcscor:value>
+					<dcsset:userSettingID>7072e985-65db-447e-9a6c-cedc08fce379</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Контрагент</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:viewMode>Normal</dcsset:viewMode>
+				<dcsset:userSettingID>4eea5a80-d48b-4f1c-b28c-e88f00b32b4b</dcsset:userSettingID>
+			</dcsset:order>
+			<dcsset:conditionalAppearance>
+				<dcsset:viewMode>Normal</dcsset:viewMode>
+				<dcsset:userSettingID>ebbffba8-d2c9-46b7-8d6c-815160aa985b</dcsset:userSettingID>
+			</dcsset:conditionalAppearance>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьЗаголовок</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+					<dcsset:viewMode>Normal</dcsset:viewMode>
+					<dcsset:userSettingID>7bf118fc-b848-4836-80e2-6a1f8a594634</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Реестр договоров (с площадками)</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьПараметрыДанных</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+					<dcsset:viewMode>Normal</dcsset:viewMode>
+					<dcsset:userSettingID>88108fe5-4155-456e-9c4e-236c8d01fecd</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьОтбор</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+					<dcsset:viewMode>Normal</dcsset:viewMode>
+					<dcsset:userSettingID>9b9e02b7-9502-49f9-a4f0-ee984e720726</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Контрагент</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemGroup">
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>ДоговорКонтрагента</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+					<dcsset:item xsi:type="dcsset:StructureItemGroup">
+						<dcsset:groupItems>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:use>false</dcsset:use>
+								<dcsset:field>Аренда</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>ТипАвтомашины</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>ВидРабот</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>Площадка</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>ГрафикВывоза</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>НачалоГрафика</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>КонецГрафика</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>ВидОперацииСТарой</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+						</dcsset:groupItems>
+						<dcsset:order>
+							<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+						</dcsset:order>
+						<dcsset:selection>
+							<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+						</dcsset:selection>
+					</dcsset:item>
+				</dcsset:item>
+			</dcsset:item>
+			<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+			<dcsset:itemsUserSettingID>af164768-7e56-4aba-80df-d3f591a9234e</dcsset:itemsUserSettingID>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

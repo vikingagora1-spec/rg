@@ -1,0 +1,1079 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Подбор по площадкам договора</v8:content>
+		</v8:item>
+	</Title>
+	<WindowOpeningMode>DontBlock</WindowOpeningMode>
+	<AutoTitle>false</AutoTitle>
+	<Group>Vertical</Group>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ВыбратьПлощадки" id="97">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.ВыбратьПлощадки</CommandName>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Перенести в документ</v8:content>
+					</v8:item>
+				</Title>
+				<ButtonImportance>Main</ButtonImportance>
+				<ExtendedTooltip name="ВыбратьПлощадкиРасширеннаяПодсказка" id="98"/>
+			</Button>
+			<Button name="Отмена" id="99">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Cancel</CommandName>
+				<ExtendedTooltip name="ОтменаРасширеннаяПодсказка" id="100"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаПлощадкиДоговора" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Площадки договора</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа площадки договора</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ExtendedTooltip name="ГруппаПлощадкиДоговораРасширеннаяПодсказка" id="2"/>
+			<ChildItems>
+				<Table name="ПлощадкиДоговора" id="101">
+					<Representation>List</Representation>
+					<RowSelectionMode>Cell</RowSelectionMode>
+					<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+					<AutoInsertNewRow>true</AutoInsertNewRow>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<FileDragMode>AsFile</FileDragMode>
+					<DataPath>ПлощадкиДоговора</DataPath>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="ПлощадкиДоговораКонтекстноеМеню" id="102">
+						<Autofill>false</Autofill>
+					</ContextMenu>
+					<AutoCommandBar name="ПлощадкиДоговораКоманднаяПанель" id="103">
+						<ChildItems>
+							<Button name="ПлощадкиДоговораНайти" id="163">
+								<Type>CommandBarButton</Type>
+								<Representation>PictureAndText</Representation>
+								<CommandName>Form.Item.ПлощадкиДоговора.StandardCommand.Find</CommandName>
+								<Picture>
+									<xr:Ref>StdPicture.Find</xr:Ref>
+									<xr:LoadTransparent>true</xr:LoadTransparent>
+								</Picture>
+								<ExtendedTooltip name="ПлощадкиДоговораНайтиРасширеннаяПодсказка" id="164"/>
+							</Button>
+							<Button name="ПлощадкиДоговораОтменитьПоиск" id="159">
+								<Type>CommandBarButton</Type>
+								<Representation>PictureAndText</Representation>
+								<CommandName>Form.Item.ПлощадкиДоговора.StandardCommand.CancelSearch</CommandName>
+								<Picture>
+									<xr:Ref>StdPicture.CancelSearch</xr:Ref>
+									<xr:LoadTransparent>true</xr:LoadTransparent>
+								</Picture>
+								<ExtendedTooltip name="ПлощадкиДоговораОтменитьПоискРасширеннаяПодсказка" id="160"/>
+							</Button>
+							<Button name="ПлощадкиДоговораСортироватьСписокПоУбыванию" id="167">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Item.ПлощадкиДоговора.StandardCommand.SortListDesc</CommandName>
+								<ExtendedTooltip name="ПлощадкиДоговораСортироватьСписокПоУбываниюРасширеннаяПодсказка" id="168"/>
+							</Button>
+							<Button name="ПлощадкиДоговораСортироватьСписокПоВозрастанию" id="165">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Item.ПлощадкиДоговора.StandardCommand.SortListAsc</CommandName>
+								<ExtendedTooltip name="ПлощадкиДоговораСортироватьСписокПоВозрастаниюРасширеннаяПодсказка" id="166"/>
+							</Button>
+							<Button name="ПлощадкиДоговораУдалить" id="171">
+								<Type>CommandBarButton</Type>
+								<Visible>false</Visible>
+								<CommandName>Form.Item.ПлощадкиДоговора.StandardCommand.Delete</CommandName>
+								<ExtendedTooltip name="ПлощадкиДоговораУдалитьРасширеннаяПодсказка" id="172"/>
+							</Button>
+							<Button name="ПлощадкиДоговораСкопировать" id="169">
+								<Type>CommandBarButton</Type>
+								<Visible>false</Visible>
+								<CommandName>Form.Item.ПлощадкиДоговора.StandardCommand.Copy</CommandName>
+								<ExtendedTooltip name="ПлощадкиДоговораСкопироватьРасширеннаяПодсказка" id="170"/>
+							</Button>
+							<Button name="ПлощадкиДоговораЗакончитьРедактирование" id="175">
+								<Type>CommandBarButton</Type>
+								<Visible>false</Visible>
+								<CommandName>Form.Item.ПлощадкиДоговора.StandardCommand.EndEdit</CommandName>
+								<ExtendedTooltip name="ПлощадкиДоговораЗакончитьРедактированиеРасширеннаяПодсказка" id="176"/>
+							</Button>
+							<Button name="ПлощадкиДоговораИзменить" id="173">
+								<Type>CommandBarButton</Type>
+								<Visible>false</Visible>
+								<CommandName>Form.Item.ПлощадкиДоговора.StandardCommand.Change</CommandName>
+								<ExtendedTooltip name="ПлощадкиДоговораИзменитьРасширеннаяПодсказка" id="174"/>
+							</Button>
+							<Button name="ПлощадкиДоговораДобавить" id="161">
+								<Type>CommandBarButton</Type>
+								<Visible>false</Visible>
+								<CommandName>Form.Item.ПлощадкиДоговора.StandardCommand.Add</CommandName>
+								<ExtendedTooltip name="ПлощадкиДоговораДобавитьРасширеннаяПодсказка" id="162"/>
+							</Button>
+						</ChildItems>
+					</AutoCommandBar>
+					<ExtendedTooltip name="ПлощадкиДоговораРасширеннаяПодсказка" id="104"/>
+					<SearchStringAddition name="ПлощадкиДоговораСтрокаПоиска" id="105">
+						<AdditionSource>
+							<Item>ПлощадкиДоговора</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ПлощадкиДоговораСтрокаПоискаКонтекстноеМеню" id="106"/>
+						<ExtendedTooltip name="ПлощадкиДоговораСтрокаПоискаРасширеннаяПодсказка" id="107"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="ПлощадкиДоговораСостояниеПросмотра" id="108">
+						<AdditionSource>
+							<Item>ПлощадкиДоговора</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ПлощадкиДоговораСостояниеПросмотраКонтекстноеМеню" id="109"/>
+						<ExtendedTooltip name="ПлощадкиДоговораСостояниеПросмотраРасширеннаяПодсказка" id="110"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="ПлощадкиДоговораУправлениеПоиском" id="111">
+						<AdditionSource>
+							<Item>ПлощадкиДоговора</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="ПлощадкиДоговораУправлениеПоискомКонтекстноеМеню" id="112"/>
+						<ExtendedTooltip name="ПлощадкиДоговораУправлениеПоискомРасширеннаяПодсказка" id="113"/>
+					</SearchControlAddition>
+					<Events>
+						<Event name="ValueChoice">ПлощадкиДоговораВыборЗначения</Event>
+						<Event name="Selection">ПлощадкиДоговораВыбор</Event>
+					</Events>
+					<ChildItems>
+						<InputField name="ПлощадкиДоговораТипАвтомашины" id="114">
+							<DataPath>ПлощадкиДоговора.ТипАвтомашины</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ПлощадкиДоговораТипАвтомашиныКонтекстноеМеню" id="115"/>
+							<ExtendedTooltip name="ПлощадкиДоговораТипАвтомашиныРасширеннаяПодсказка" id="116"/>
+						</InputField>
+						<InputField name="ПлощадкиДоговораВидРабот" id="117">
+							<DataPath>ПлощадкиДоговора.ВидРабот</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ПлощадкиДоговораВидРаботКонтекстноеМеню" id="118"/>
+							<ExtendedTooltip name="ПлощадкиДоговораВидРаботРасширеннаяПодсказка" id="119"/>
+						</InputField>
+						<InputField name="ПлощадкиДоговораПлощадка" id="120">
+							<DataPath>ПлощадкиДоговора.Площадка</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ПлощадкиДоговораПлощадкаКонтекстноеМеню" id="121"/>
+							<ExtendedTooltip name="ПлощадкиДоговораПлощадкаРасширеннаяПодсказка" id="122"/>
+						</InputField>
+						<InputField name="ПлощадкиДоговораОтходообразователь" id="201">
+							<DataPath>ПлощадкиДоговора.Отходообразователь</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ПлощадкиДоговораОтходообразовательКонтекстноеМеню" id="202"/>
+							<ExtendedTooltip name="ПлощадкиДоговораОтходообразовательРасширеннаяПодсказка" id="203"/>
+						</InputField>
+						<InputField name="ПлощадкиДоговораПолигон" id="126">
+							<DataPath>ПлощадкиДоговора.Полигон</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ПлощадкиДоговораПолигонКонтекстноеМеню" id="127"/>
+							<ExtendedTooltip name="ПлощадкиДоговораПолигонРасширеннаяПодсказка" id="128"/>
+						</InputField>
+						<InputField name="ПлощадкиДоговораГрафикВывоза" id="129">
+							<DataPath>ПлощадкиДоговора.ГрафикВывоза</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ПлощадкиДоговораГрафикВывозаКонтекстноеМеню" id="130"/>
+							<ExtendedTooltip name="ПлощадкиДоговораГрафикВывозаРасширеннаяПодсказка" id="131"/>
+						</InputField>
+						<InputField name="ПлощадкиДоговораСпособНакопления" id="186">
+							<DataPath>ПлощадкиДоговора.СпособНакопления</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ПлощадкиДоговораСпособНакопленияКонтекстноеМеню" id="187"/>
+							<ExtendedTooltip name="ПлощадкиДоговораСпособНакопленияРасширеннаяПодсказка" id="188"/>
+						</InputField>
+						<InputField name="ПлощадкиДоговораНомерРейса" id="132">
+							<DataPath>ПлощадкиДоговора.НомерРейса</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ПлощадкиДоговораНомерРейсаКонтекстноеМеню" id="133"/>
+							<ExtendedTooltip name="ПлощадкиДоговораНомерРейсаРасширеннаяПодсказка" id="134"/>
+						</InputField>
+						<InputField name="ПлощадкиДоговораКоличествоУстановленно" id="147">
+							<DataPath>ПлощадкиДоговора.КоличествоУстановленно</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Фактическое кол-во</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ПлощадкиДоговораКоличествоУстановленноКонтекстноеМеню" id="148"/>
+							<ExtendedTooltip name="ПлощадкиДоговораКоличествоУстановленноРасширеннаяПодсказка" id="149"/>
+						</InputField>
+						<InputField name="ПлощадкиДоговораКоличество" id="135">
+							<DataPath>ПлощадкиДоговора.Количество</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Вывозимое кол-во</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ПлощадкиДоговораКоличествоКонтекстноеМеню" id="136"/>
+							<ExtendedTooltip name="ПлощадкиДоговораКоличествоРасширеннаяПодсказка" id="137"/>
+						</InputField>
+						<InputField name="ПлощадкиДоговораТипТары" id="207">
+							<DataPath>ПлощадкиДоговора.ТипТары</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ПлощадкиДоговораТипТарыКонтекстноеМеню" id="208"/>
+							<ExtendedTooltip name="ПлощадкиДоговораТипТарыРасширеннаяПодсказка" id="209"/>
+						</InputField>
+						<InputField name="ПлощадкиДоговораОбъекмТары" id="138">
+							<DataPath>ПлощадкиДоговора.ОбъемТары</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ПлощадкиДоговораОбъекмТарыКонтекстноеМеню" id="139"/>
+							<ExtendedTooltip name="ПлощадкиДоговораОбъекмТарыРасширеннаяПодсказка" id="140"/>
+						</InputField>
+						<InputField name="ПлощадкиДоговораВидОперацииСТарой" id="141">
+							<DataPath>ПлощадкиДоговора.ВидОперацииСТарой</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ПлощадкиДоговораВидОперацииСТаройКонтекстноеМеню" id="142"/>
+							<ExtendedTooltip name="ПлощадкиДоговораВидОперацииСТаройРасширеннаяПодсказка" id="143"/>
+						</InputField>
+						<InputField name="ПлощадкиДоговораПримечание" id="144">
+							<DataPath>ПлощадкиДоговора.Примечание</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ПлощадкиДоговораПримечаниеКонтекстноеМеню" id="145"/>
+							<ExtendedTooltip name="ПлощадкиДоговораПримечаниеРасширеннаяПодсказка" id="146"/>
+						</InputField>
+						<InputField name="ПлощадкиДоговораВремяУстановки" id="153">
+							<DataPath>ПлощадкиДоговора.ВремяУстановки</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ПлощадкиДоговораВремяУстановкиКонтекстноеМеню" id="154"/>
+							<ExtendedTooltip name="ПлощадкиДоговораВремяУстановкиРасширеннаяПодсказка" id="155"/>
+						</InputField>
+						<InputField name="ПлощадкиДоговораВремяВывоза" id="156">
+							<DataPath>ПлощадкиДоговора.ВремяВывоза</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ПлощадкиДоговораВремяВывозаКонтекстноеМеню" id="157"/>
+							<ExtendedTooltip name="ПлощадкиДоговораВремяВывозаРасширеннаяПодсказка" id="158"/>
+						</InputField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаВыбранныеПлощадки" id="49">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбранные площадки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа площадки договора</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ExtendedTooltip name="ГруппаВыбранныеПлощадкиРасширеннаяПодсказка" id="50"/>
+			<ChildItems>
+				<Table name="ВыбранныеПлощадки" id="51">
+					<Representation>List</Representation>
+					<RowSelectionMode>Cell</RowSelectionMode>
+					<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+					<AutoInsertNewRow>true</AutoInsertNewRow>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<FileDragMode>AsFile</FileDragMode>
+					<DataPath>ВыбранныеПлощадки</DataPath>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="ВыбранныеПлощадкиКонтекстноеМеню" id="52"/>
+					<AutoCommandBar name="ВыбранныеПлощадкиКоманднаяПанель" id="53">
+						<ChildItems>
+							<Button name="Добавить" id="177">
+								<Type>CommandBarButton</Type>
+								<Visible>false</Visible>
+								<CommandName>Form.Item.ВыбранныеПлощадки.StandardCommand.Add</CommandName>
+								<ExtendedTooltip name="ДобавитьРасширеннаяПодсказка" id="178"/>
+							</Button>
+							<Button name="ВыбранныеПлощадкиСкопировать" id="179">
+								<Type>CommandBarButton</Type>
+								<Visible>false</Visible>
+								<CommandName>Form.Item.ВыбранныеПлощадки.StandardCommand.Copy</CommandName>
+								<ExtendedTooltip name="ВыбранныеПлощадкиСкопироватьРасширеннаяПодсказка" id="180"/>
+							</Button>
+							<Button name="ВыбранныеПлощадкиИзменить" id="181">
+								<Type>CommandBarButton</Type>
+								<Visible>false</Visible>
+								<CommandName>Form.Item.ВыбранныеПлощадки.StandardCommand.Change</CommandName>
+								<ExtendedTooltip name="ВыбранныеПлощадкиИзменитьРасширеннаяПодсказка" id="182"/>
+							</Button>
+						</ChildItems>
+					</AutoCommandBar>
+					<ExtendedTooltip name="ВыбранныеПлощадкиРасширеннаяПодсказка" id="54"/>
+					<SearchStringAddition name="ВыбранныеПлощадкиСтрокаПоиска" id="55">
+						<AdditionSource>
+							<Item>ВыбранныеПлощадки</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ВыбранныеПлощадкиСтрокаПоискаКонтекстноеМеню" id="56"/>
+						<ExtendedTooltip name="ВыбранныеПлощадкиСтрокаПоискаРасширеннаяПодсказка" id="57"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="ВыбранныеПлощадкиСостояниеПросмотра" id="58">
+						<AdditionSource>
+							<Item>ВыбранныеПлощадки</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ВыбранныеПлощадкиСостояниеПросмотраКонтекстноеМеню" id="59"/>
+						<ExtendedTooltip name="ВыбранныеПлощадкиСостояниеПросмотраРасширеннаяПодсказка" id="60"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="ВыбранныеПлощадкиУправлениеПоиском" id="61">
+						<AdditionSource>
+							<Item>ВыбранныеПлощадки</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="ВыбранныеПлощадкиУправлениеПоискомКонтекстноеМеню" id="62"/>
+						<ExtendedTooltip name="ВыбранныеПлощадкиУправлениеПоискомРасширеннаяПодсказка" id="63"/>
+					</SearchControlAddition>
+					<ChildItems>
+						<InputField name="ВыбранныеПлощадкиТипАвтомашины" id="64">
+							<DataPath>ВыбранныеПлощадки.ТипАвтомашины</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ВыбранныеПлощадкиТипАвтомашиныКонтекстноеМеню" id="65"/>
+							<ExtendedTooltip name="ВыбранныеПлощадкиТипАвтомашиныРасширеннаяПодсказка" id="66"/>
+						</InputField>
+						<InputField name="ВыбранныеПлощадкиВидРабот" id="67">
+							<DataPath>ВыбранныеПлощадки.ВидРабот</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ВыбранныеПлощадкиВидРаботКонтекстноеМеню" id="68"/>
+							<ExtendedTooltip name="ВыбранныеПлощадкиВидРаботРасширеннаяПодсказка" id="69"/>
+						</InputField>
+						<InputField name="ВыбранныеПлощадкиПлощадка" id="70">
+							<DataPath>ВыбранныеПлощадки.Площадка</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ВыбранныеПлощадкиПлощадкаКонтекстноеМеню" id="71"/>
+							<ExtendedTooltip name="ВыбранныеПлощадкиПлощадкаРасширеннаяПодсказка" id="72"/>
+						</InputField>
+						<InputField name="ВыбранныеПлощадкиОтходообразователь" id="204">
+							<DataPath>ВыбранныеПлощадки.Отходообразователь</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ВыбранныеПлощадкиОтходообразовательКонтекстноеМеню" id="205"/>
+							<ExtendedTooltip name="ВыбранныеПлощадкиОтходообразовательРасширеннаяПодсказка" id="206"/>
+						</InputField>
+						<InputField name="ВыбранныеПлощадкиПолигон" id="76">
+							<DataPath>ВыбранныеПлощадки.Полигон</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ВыбранныеПлощадкиПолигонКонтекстноеМеню" id="77"/>
+							<ExtendedTooltip name="ВыбранныеПлощадкиПолигонРасширеннаяПодсказка" id="78"/>
+						</InputField>
+						<InputField name="ВыбранныеПлощадкиГрафикВывоза" id="79">
+							<DataPath>ВыбранныеПлощадки.ГрафикВывоза</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ВыбранныеПлощадкиГрафикВывозаКонтекстноеМеню" id="80"/>
+							<ExtendedTooltip name="ВыбранныеПлощадкиГрафикВывозаРасширеннаяПодсказка" id="81"/>
+						</InputField>
+						<InputField name="ВыбранныеПлощадкиСпособНакопления" id="183">
+							<DataPath>ВыбранныеПлощадки.СпособНакопления</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ВыбранныеПлощадкиСпособНакопленияКонтекстноеМеню" id="184"/>
+							<ExtendedTooltip name="ВыбранныеПлощадкиСпособНакопленияРасширеннаяПодсказка" id="185"/>
+						</InputField>
+						<InputField name="ВыбранныеПлощадкиНомерРейса" id="82">
+							<DataPath>ВыбранныеПлощадки.НомерРейса</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ВыбранныеПлощадкиНомерРейсаКонтекстноеМеню" id="83"/>
+							<ExtendedTooltip name="ВыбранныеПлощадкиНомерРейсаРасширеннаяПодсказка" id="84"/>
+						</InputField>
+						<InputField name="ВыбранныеПлощадкиКоличествоУстановленно" id="198">
+							<DataPath>ВыбранныеПлощадки.КоличествоУстановленно</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Фактическое кол-во</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ВыбранныеПлощадкиКоличествоУстановленноКонтекстноеМеню" id="199"/>
+							<ExtendedTooltip name="ВыбранныеПлощадкиКоличествоУстановленноРасширеннаяПодсказка" id="200"/>
+						</InputField>
+						<InputField name="ВыбранныеПлощадкиКоличество" id="85">
+							<DataPath>ВыбранныеПлощадки.Количество</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Вывозимое кол-во</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ВыбранныеПлощадкиКоличествоКонтекстноеМеню" id="86"/>
+							<ExtendedTooltip name="ВыбранныеПлощадкиКоличествоРасширеннаяПодсказка" id="87"/>
+						</InputField>
+						<InputField name="ВыбранныеПлощадкиТипТары" id="210">
+							<DataPath>ВыбранныеПлощадки.ТипТары</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ВыбранныеПлощадкиТипТарыКонтекстноеМеню" id="211"/>
+							<ExtendedTooltip name="ВыбранныеПлощадкиТипТарыРасширеннаяПодсказка" id="212"/>
+						</InputField>
+						<InputField name="ВыбранныеПлощадкиОбъекмТары" id="88">
+							<DataPath>ВыбранныеПлощадки.ОбъемТары</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ВыбранныеПлощадкиОбъекмТарыКонтекстноеМеню" id="89"/>
+							<ExtendedTooltip name="ВыбранныеПлощадкиОбъекмТарыРасширеннаяПодсказка" id="90"/>
+						</InputField>
+						<InputField name="ВыбранныеПлощадкиВидОперацииСТарой" id="91">
+							<DataPath>ВыбранныеПлощадки.ВидОперацииСТарой</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ВыбранныеПлощадкиВидОперацииСТаройКонтекстноеМеню" id="92"/>
+							<ExtendedTooltip name="ВыбранныеПлощадкиВидОперацииСТаройРасширеннаяПодсказка" id="93"/>
+						</InputField>
+						<InputField name="ВыбранныеПлощадкиПримечание" id="94">
+							<DataPath>ВыбранныеПлощадки.Примечание</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ВыбранныеПлощадкиПримечаниеКонтекстноеМеню" id="95"/>
+							<ExtendedTooltip name="ВыбранныеПлощадкиПримечаниеРасширеннаяПодсказка" id="96"/>
+						</InputField>
+						<InputField name="ВыбранныеПлощадкиВремяУстановки" id="192">
+							<DataPath>ВыбранныеПлощадки.ВремяУстановки</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ВыбранныеПлощадкиВремяУстановкиКонтекстноеМеню" id="193"/>
+							<ExtendedTooltip name="ВыбранныеПлощадкиВремяУстановкиРасширеннаяПодсказка" id="194"/>
+						</InputField>
+						<InputField name="ВыбранныеПлощадкиВремяВывоза" id="195">
+							<DataPath>ВыбранныеПлощадки.ВремяВывоза</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ВыбранныеПлощадкиВремяВывозаКонтекстноеМеню" id="196"/>
+							<ExtendedTooltip name="ВыбранныеПлощадкиВремяВывозаРасширеннаяПодсказка" id="197"/>
+						</InputField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="ВыбранныеПлощадки" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбранные площадки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ТипАвтомашины" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип автомашины</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ргТипыАвтомашин</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ВидРабот" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид работ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Номенклатура</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Площадка" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Площадка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ргПлощадки</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СпособНакопления" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Способ накопления</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.ргСпособыНакопленияМусора</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Полигон" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Полигон</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ргПолигоны</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ГрафикВывоза" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>График вывоза</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ргКонструкторГрафиковВывоза</v8:Type>
+					</Type>
+				</Column>
+				<Column name="НомерРейса" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номер рейса</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Количество" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Количество</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>3</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ОбъемТары" id="9">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Объем тары</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>3</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ВидОперацииСТарой" id="10">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид операции с тарой</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.ргВидыОперацийСТарой</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Примечание" id="11">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Примечание</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>200</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="КоличествоУстановленно" id="12">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Количество установленно</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>3</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ВремяУстановки" id="14">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Время установки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Time</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="ВремяВывоза" id="15">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Время вывоза</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Time</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="Отходообразователь" id="16">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отходообразователь</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ргУчреждения</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ТипТары" id="17">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип тары</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ргТипыТары</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="УникальныйИдентификаторФормыВладельца" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Уникальный идентификатор формы владельца</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:UUID</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПлощадкиДоговора" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ПлощадкиДоговора</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ТипАвтомашины" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип автомашины</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ргТипыАвтомашин</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ВидРабот" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид работ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Номенклатура</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Площадка" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Площадка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ргПлощадки</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СпособНакопления" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Способ накопления</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.ргСпособыНакопленияМусора</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Полигон" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Полигон</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ргПолигоны</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ГрафикВывоза" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>График вывоза</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ргКонструкторГрафиковВывоза</v8:Type>
+					</Type>
+				</Column>
+				<Column name="НомерРейса" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номер рейса</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Количество" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Количество</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>3</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ОбъемТары" id="9">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Объем тары</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>3</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ВидОперацииСТарой" id="10">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид операции с тарой</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.ргВидыОперацийСТарой</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Примечание" id="11">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Примечание</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>200</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="КоличествоУстановленно" id="12">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Количество установленно</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>3</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ВремяУстановки" id="14">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Время установки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Time</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="ВремяВывоза" id="15">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Время вывоза</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Time</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="Отходообразователь" id="16">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отходообразователь</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ргУчреждения</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ТипТары" id="17">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип тары</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ргТипыТары</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПлощадкиДоговораОтходообразователь</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ПлощадкиДоговора.Отходообразователь</dcsset:left>
+						<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:НезаполненноеПолеТаблицы</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>&lt;не заполнено&gt;</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ВыбранныеПлощадкиОтходообразователь</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ВыбранныеПлощадки.Отходообразователь</dcsset:left>
+						<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:НезаполненноеПолеТаблицы</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>&lt;не заполнено&gt;</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ВыбранныеПлощадкиТипТары</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ВыбранныеПлощадки.ТипТары</dcsset:left>
+						<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:НезаполненноеПолеТаблицы</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>&lt;не заполнено&gt;</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПлощадкиДоговораТипТары</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ПлощадкиДоговора.ТипТары</dcsset:left>
+						<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:НезаполненноеПолеТаблицы</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>&lt;не заполнено&gt;</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="ВыбратьПлощадки" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать площадки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ВыбратьПлощадки</Action>
+		</Command>
+	</Commands>
+</Form>
