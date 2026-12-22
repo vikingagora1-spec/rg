@@ -15,8 +15,14 @@
 
 ## Сборка
 
-    pip install -r requirements.txt
-    python build.py
+Нужен Python 3.10-3.14 (x64). Конфигуратор и платформа 1С не нужны.
+
+- Windows: запустить `build.cmd`
+- Linux: `sh build.sh`
+
+В полном архиве есть папка `wheels` с зависимостями, поэтому интернет не требуется
+(Windows x64 и Linux x86_64). Без нее зависимости скачиваются из PyPI.
+Результат - `bin/*.erf` и `bin/*.epf`; сборка перезаписывает готовые файлы.
 
 ## BSL Language Server
 
