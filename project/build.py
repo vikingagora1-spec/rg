@@ -139,6 +139,15 @@ def build_and_compare():
     print(f"Собран {OUTPUT.relative_to(ROOT)} ({OUTPUT.stat().st_size} байт)")
 
 
+def check_epf_form():
+    """Без привязки события платформа не вызовет ПриСозданииНаСервере и форма будет пустой."""
+    form = next(EPF_SOURCE.glob("Form/*/Form.json")).read_text(encoding="utf-8")
+    events = json.loads(form)["form"][0][0][1][19]
+    if '"ПриСозданииНаСервере"' not in events:
+        fail("epf: обработчик ПриСозданииНаСервере не привязан к форме")
+    print("OK  обработчик формы .epf привязан")
+
+
 def build_epf():
     with tempfile.TemporaryDirectory() as tmp:
         v8unpack("-B", EPF_SOURCE, EPF_OUTPUT)
@@ -155,4 +164,5 @@ if __name__ == "__main__":
     check_bsl_ls("--require-bsl-ls" in sys.argv)
     check_read_only_properties()
     build_and_compare()
+    check_epf_form()
     build_epf()
